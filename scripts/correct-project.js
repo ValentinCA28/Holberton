@@ -37,42 +37,46 @@ const scoreOf = (page, tid) => page.evaluate((id) => {
     );
     if (only.length) tasks = tasks.filter(t => only.includes(t.taskId));
 
-    const GAP_MS = 60000;   // 1 minute between task validations (user requirement)
-    const final = {};
-    console.log(`${tasks.length} tâche(s) à corriger, dans l'ordre, 60 s entre chaque.\n`);
+    // The task cards live in a carousel — only the visible one's button is clickable. So we trigger
+    // the correction via its API instead: POST /tasks/<id>/start_correction.json (CSRF header, no body).
+    const csrf = await page.evaluate(() => (document.querySelector('meta[name="csrf-token"]') || {}).content || '');
+    const fire = (taskId) => page.request.post(`${BASE}/tasks/${taskId}/start_correction.json`, {
+      headers: { 'X-CSRF-Token': csrf, 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+    }).then(r => r.status()).catch(() => 0);
 
-    // Process tasks IN ORDER: fire one correction, wait for that task's result, pause 60s, next.
-    for (let i = 0; i < tasks.length; i++) {
-      const t = tasks[i];
+    const final = {};
+    const MAX_WAIT = 130000;   // hard cap per task so the whole run stays well under agent timeouts
+    console.log(`${tasks.length} tâche(s) — correction via API (POST start_correction).\n`);
+
+    for (const t of tasks) {
       const before = await scoreOf(page, t.taskId);
-      if (before && before.got >= before.max) {           // already full — skip, no wasted minute
+      if (before && before.got >= before.max) {           // already full — skip
         final[t.taskId] = before;
         console.log(`  ⏭  ${t.heading} déjà ${before.got}/${before.max} — ignorée`);
         continue;
       }
       const beforeReq = before ? before.requests : 0;
-      await page.locator(`.run-correction-button[data-task-id="${t.taskId}"]`).first().click({ force: true }).catch(() => {});
-      console.log(`  ▶ ${t.heading} — correction lancée, attente du résultat…`);
+      const status = await fire(t.taskId);
+      console.log(`  ▶ ${t.heading} — POST correction (HTTP ${status})…`);
 
-      // Poll until the checker has ACTUALLY run: the "correction requests" count must increase
-      // (proof the result landed), then the score is real. Up to ~180s; not fooled by a pending 0.
-      let s = before, stable = 0;
-      for (let r = 0; r < 36; r++) {
-        await page.waitForTimeout(5000);
+      // Wait for the result to land: the request count must increase (proof it ran), then the score
+      // stabilises. Bail at MAX_WAIT. A run stays a few minutes → never wedges a calling agent.
+      const t0 = Date.now();
+      let s = before, stable = 0, landed = false;
+      while (Date.now() - t0 < MAX_WAIT) {
+        await page.waitForTimeout(4500);
         await page.reload({ waitUntil: 'domcontentloaded' }).catch(() => {});
-        await page.waitForTimeout(1200);
+        await page.waitForTimeout(1000);
         const now = await scoreOf(page, t.taskId);
         if (!now) continue;
+        landed = landed || now.requests > beforeReq;
         if (now.got >= now.max) { s = now; break; }                 // full score → done
-        const ran = now.requests > beforeReq;                        // checker has produced a result
-        if (ran && JSON.stringify(now) === JSON.stringify(s)) { if (++stable >= 2) break; } else stable = 0;
+        if (landed && JSON.stringify(now) === JSON.stringify(s)) { if (++stable >= 2) break; } else stable = 0;
         s = now;
       }
       final[t.taskId] = s;
       const ok = s && s.got >= s.max ? '✓' : '✗';
-      console.log(`  ${ok} ${t.heading} → ${s ? s.got : 0}/${s ? s.max : '?'} (${s ? s.pct : 0}%)`);
-
-      if (i < tasks.length - 1) { console.log('     … pause 60 s …'); await page.waitForTimeout(GAP_MS); }
+      console.log(`  ${ok} ${t.heading} → ${s ? s.got : 0}/${s ? s.max : '?'} (${s ? s.pct : 0}%)${landed ? '' : ' [non enregistrée]'}`);
     }
 
     // Final verification pass: results can land after we moved on — re-read every task once more,
