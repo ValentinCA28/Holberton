@@ -1,0 +1,15 @@
+{
+  "name": "holberton-archive",
+  "version": "1.0.0",
+  "description": "Offline archiver for Holberton intranet course content (personal revision use only)",
+  "type": "commonjs",
+  "scripts": {
+    "login": "node scripts/login.js",
+    "explore": "node scripts/explore.js"
+  },
+  "dependencies": {
+    "marked": "^18.0.10",
+    "playwright": "^1.62.1",
+    "turndown": "^7.2.0"
+  }
+}

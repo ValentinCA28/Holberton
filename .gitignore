@@ -1,0 +1,23 @@
+# === Holberton archive — ce qui NE doit PAS être versionné ===
+
+# Session & secrets : cookies, storageState, captures de debug
+_session/
+
+# Dépendances Node (réinstallables via `npm install`)
+node_modules/
+
+# Ne jamais committer d'identifiants
+.env
+.env.local
+*.env
+credentials*.json
+
+# Fichiers temporaires / système
+*.log
+.DS_Store
+Thumbs.db
+*.tmp
+scratch/
+
+# Site de navigation généré (régénérable via scripts/build-site.js)
+_site/

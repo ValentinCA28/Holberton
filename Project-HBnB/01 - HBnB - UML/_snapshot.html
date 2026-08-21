@@ -1,0 +1,2239 @@
+<!DOCTYPE html><html lang="en" data-dark-theme-enabled="true" class="dark-mode"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <meta name="description" content="">
+    <meta name="google" content="notranslate">
+    <title>Project: HBnB - UML | Holberton Thonon-les-Bains, France Intranet</title>
+      <style data-tippy-stylesheet="">.tippy-box[data-animation=fade][data-state=hidden]{opacity:0}[data-tippy-root]{max-width:calc(100vw - 10px)}.tippy-box{position:relative;background-color:#333;color:#fff;border-radius:4px;font-size:14px;line-height:1.4;white-space:normal;outline:0;transition-property:transform,visibility,opacity}.tippy-box[data-placement^=top]>.tippy-arrow{bottom:0}.tippy-box[data-placement^=top]>.tippy-arrow:before{bottom:-7px;left:0;border-width:8px 8px 0;border-top-color:initial;transform-origin:center top}.tippy-box[data-placement^=bottom]>.tippy-arrow{top:0}.tippy-box[data-placement^=bottom]>.tippy-arrow:before{top:-7px;left:0;border-width:0 8px 8px;border-bottom-color:initial;transform-origin:center bottom}.tippy-box[data-placement^=left]>.tippy-arrow{right:0}.tippy-box[data-placement^=left]>.tippy-arrow:before{border-width:8px 0 8px 8px;border-left-color:initial;right:-7px;transform-origin:center left}.tippy-box[data-placement^=right]>.tippy-arrow{left:0}.tippy-box[data-placement^=right]>.tippy-arrow:before{left:-7px;border-width:8px 8px 8px 0;border-right-color:initial;transform-origin:center right}.tippy-box[data-inertia][data-state=visible]{transition-timing-function:cubic-bezier(.54,1.5,.38,1.11)}.tippy-arrow{width:16px;height:16px;color:#333}.tippy-arrow:before{content:"";position:absolute;border-color:transparent;border-style:solid}.tippy-content{position:relative;padding:5px 9px;z-index:1}</style><link rel="stylesheet" href="https://use.typekit.net/xgz4ilr.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.min.css">
+      <link rel="stylesheet" href="/assets/application_black-3aa18f42b1f92bab0bee8598e03001f32cca4af19da10d8fac7fce790e03e06d.css" media="all">
+      <script type="text/javascript" async="" src="https://www.googletagmanager.com/gtag/js?id=G-E61MDMQF4S&amp;cx=c&amp;_slc=1"></script><script async="" src="//www.google-analytics.com/analytics.js"></script><script src="https://www.gstatic.com/charts/loader.js"></script>
+      <meta name="action-cable-url" content="/cable">
+      <script src="/assets/application-f01eb8a6cf62808dd49284a86587a69b934007c56701717e57dfd5c8338d55af.js"></script>
+      <link rel="icon" type="image/x-icon" href="/favicon_black.ico">
+      <meta name="csrf-param" content="authenticity_token">
+<meta name="csrf-token" content="5zTCvIZqCIEF6FH_hpafjqLifwaBUUgpnlH8_GdbDApHPebkukyfCKYh33TwZboiGZzyiZMIvN4JZlR1wREqHA">
+      <link rel="apple-touch-icon" href="/apple-touch-icon_black.png">
+      <!-- Google OAuth -->
+        <script src="https://accounts.google.com/gsi/client" async="" defer=""></script>
+      <!-- Select2 -->
+      <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+      <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+      <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+      <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+      <![endif]-->
+      <!-- Store user timezone -->
+    <script>
+      Cookies.set('timezone', (new Date()).getTimezoneOffset() / -60.0);
+      // Store locale and translations for JavaScript components
+      window.I18n = window.I18n || {};
+      window.I18n.locale = 'en';
+      window.I18n.t = function(key, defaultValue) {
+        const translations = {"projects.metadata.by":"By","projects.metadata.weight":"Weight","projects.metadata.manual_review_behavior":"Manual review behavior","projects.metadata.synchronous_manual_review":"Synchronous manual review","projects.metadata.synchronous_tooltip":"Synchronous (Interview mode): Student and reviewer need to review the project together.","projects.metadata.asynchronous_manual_review":"Asynchronous manual review","projects.metadata.project_to_be_done_in_teams":"Project to be done in teams of %{count} people","projects.metadata.your_team":"(your team: %{members})","projects.metadata.ongoing_project_started":"Ongoing project - started","projects.metadata.must_end_by":", must end by","projects.metadata.project_will_start":"Project will start","projects.metadata.ongoing_second_chance":"Ongoing second chance project - started","projects.metadata.project_over":"Project over - took place from","projects.metadata.to":"to","projects.metadata.you_are_done_with":"- you're done with","projects.metadata.of_tasks":"% of tasks.","projects.metadata.was_released_at":"was released at","projects.metadata.will_be_released_at":"will be released at","projects.metadata.manual_qa_review_done":"Manual QA review was done by","projects.metadata.on":"\u003cspan class=\"translation_missing\" title=\"translation missing: en.projects.metadata.on\"\u003eOn\u003c/span\u003e","projects.metadata.manual_qa_review_must_be_done":"Manual QA review must be done","projects.metadata.request_when_done":"(request it when you are done with the project)","projects.metadata.synchronous_manual_review_note":"Synchronous manual review:","projects.metadata.you_and_reviewer_together":"you and the reviewer need to review the project together","projects.metadata.auto_review_launched_deadline":"An auto review will be launched at the deadline","projects.review.please_review_all_manual_checks":"Please review all the","projects.review.manual_checks":"manual checks","projects.review.before_launch":"before you launch the project review.","projects.review.please_review_all_tasks":"Please review","projects.review.all_the_tasks":"all the tasks","projects.review.before_peer_review":"before you start the peer review.","projects.review.processing_wait":"Processing... Please wait...","projects.review.go_to_home":"Go to home","projects.review.reviewing_all_tasks":"Reviewing all the tasks","projects.review.review_all_tasks":"Review all the tasks","projects.review.preparing_manual_review":"Preparing your manual review","projects.review.ready_for_review":"Ready for my review","projects.review.open_next_project":"Open the next project","projects.review.skip_project":"Skip this project","projects.review.connect_with_peers":"Connect with","projects.review.one_of_your_peers":"one of your peers","projects.review.now_to_review":"now to review your work together.","projects.review.contact_one_of_peers":"Contact one of your peers","projects.review.manual_qa_review_was_done_by":"Manual QA review was done by","projects.review.manual_qa_review_must_be_done":"Manual QA review must be done","projects.review.request_when_done_project":"(request it when you are done with the project)","projects.review.synchronous_manual_review_note":"Synchronous manual review:","projects.review.you_and_reviewer_together":"you and the reviewer need to review the project together","projects.review.auto_review_launched_deadline":"An auto review will be launched at the deadline","sandboxes.section_containers_heading":"Sandboxes","sandboxes.section_containers_subtitle":"Spin up Linux environments, open a web terminal, and run your projects in isolation.","sandboxes.section_containers_empty_hint":"Create a new sandbox to get started. Pick an image from the panel on the right.","sandboxes.my_ssh_keys":"My SSH Keys","sandboxes.section_ssh_subtitle":"Add the public keys that are authorized on your sandboxes for SSH access.","sandboxes.section_vpn_heading":"VPN","sandboxes.section_vpn_subtitle":"One OpenVPN profile per region. Download and import it into your VPN client.","sandboxes.no_ssh_keys_yet":"No SSH keys yet!","sandboxes.no_ssh_keys_hint":"Add an SSH key to connect to your sandboxes via SSH.","sandboxes.add_ssh_key":"Add SSH key","sandboxes.ssh_key_title_placeholder":"Title (e.g. My laptop)","sandboxes.ssh_key_placeholder":"Paste your SSH public key (ssh-rsa, ssh-ed25519, or ecdsa-sha2-...)","sandboxes.adding":"Adding...","sandboxes.cancel":"Cancel","sandboxes.delete_ssh_key":"Delete SSH key","sandboxes.ssh_key_invalid_format":"Key must start with ssh-rsa, ssh-ed25519, or ecdsa-sha2-","sandboxes.ssh_key_add_error":"Failed to add SSH key","sandboxes.ssh_key_delete_error":"Failed to delete SSH key","sandboxes.no_vpn_yet":"No VPN configurations yet!","sandboxes.no_vpn_hint":"Create a VPN configuration per region to connect to COD networks.","sandboxes.add_vpn":"Create VPN configuration","sandboxes.delete_vpn":"Delete VPN configuration","sandboxes.download_vpn":"Download configuration","sandboxes.vpn_region_label":"Region","sandboxes.vpn_select_region":"Choose a region","sandboxes.vpn_creating":"Creating...","sandboxes.vpn_create_error":"Failed to create VPN configuration","sandboxes.vpn_delete_error":"Failed to delete VPN configuration","sandboxes.vpn_download_error":"Failed to download VPN configuration","sandboxes.vpn_all_regions":"You already have a VPN configuration in every available region.","sandboxes.vpn_created_label":"Created","sandboxes.vpn_expires_label":"Expires","sandboxes.error_fetching":"Error while fetching sandboxes. Try again later.","sandboxes.error_creating":"Error while creating the sandbox. Try again later.","sandboxes.creating_sandbox":"Creating sandbox","sandboxes.loading":"Loading...","sandboxes.new_sandbox":"New sandbox","sandboxes.no_sandboxes_yet":"No sandboxes yet!","sandboxes.minutes_remaining":"minutes remaining","sandboxes.add_more_time":"Add more time","sandboxes.delete_sandbox":"Delete sandbox","sandboxes.generating_ssh_config":"Generating ssh config...","sandboxes.status_pending":"PENDING","sandboxes.status_running":"RUNNING","sandboxes.status_creating":"CREATING","sandboxes.status_destroying":"DESTROYING","sandboxes.ttyd_explanation":"This button opens a web-based terminal in a new tab, giving you direct command-line access to your sandbox.","sandboxes.ttyd_usage":"You can use this terminal just like a regular terminal: run commands, edit files, compile code, etc.","sandboxes.ttyd_safari_warning":"⚠️ Warning: This web terminal does not work in Safari. Please use Chrome, Firefox, or Edge instead.","sandboxes.ttyd_tooltip":"Open web terminal in a new tab","sandboxes.ttyd_tooltip_safari":"This web terminal does not work in Safari. Use Chrome, Firefox, or Edge instead.","sandboxes.web_terminal":"Web terminal","sandboxes.http_port_80_explanation":"This button opens a new tab in your browser to port 80 of the sandbox.","sandboxes.http_port_80_no_service":"By default, no service is listening on this port, so if you want to test your website for example, you need to start a web server first.","sandboxes.http_port_80_examples":"Examples:","sandboxes.http_port_80_python":"Using Python","sandboxes.http_port_80_nginx":"Or install and start nginx","sandboxes.network_informations":"Network information","sandboxes.network_hostname":"Hostname","sandboxes.network_local_ip":"Local IP","common.help":"Help","projects.score_mandatory_tasks":"Score Mandatory Tasks","projects.score_advanced_tasks":"Score Advanced Tasks","projects.advanced":"Advanced","projects.advanced_abbr":"Advan.","projects.quiz.hide_quiz":"(Hide quiz)","projects.quiz.show_quiz":"(Show quiz)","projects.review.score":"Score","projects.review.congratulations_made_it":"Congratulations! You made it!","projects.review.still_tasks_to_work_on":"Still some tasks to work on!","projects.review.good_job_can_grab_points":"Good job! You can still grab some points!","projects.show.my_peers":"My peers:","projects.show.from_other_cohorts":"From other cohorts:","projects.show.load_from_other_cohorts":"Load from other cohorts","tasks.please_enter_answer_before_correction":"Please enter your answer before running the correction.","tasks.enter_your_text_here":"Enter your text here...","tasks.task_text_load_failed_placeholder":"Failed to load content. You can still enter new text.","tasks.checks_completed":"Checks completed","tasks.congratulations":"Congratulations!","tasks.all_tests_passed_success":"All tests passed successfully!","tasks.ready_for_next_mission":"You are ready for your next mission!","tasks.some_checks_failing":"Some checks are failing. Make sure you fix them before starting a new review","tasks.you_got_this":"You got this!","tasks.result":"Result:","tasks.close":"Close","tasks.requirement":"Requirement","tasks.correct_output_of_code":"Correct output of your code","tasks.efficiency":"Efficiency","tasks.correct_answer":"Correct answer:","tasks.correct_answer_short":"Correct answer","tasks.success":"success","tasks.fail":"fail","tasks.skipped_previous_check_failed":"Skipped - previous check failed","tasks.skipped_previous_check_failed_prefix":"Skipped - previous check failed - ","tasks.resetting_quiz":"Resetting quiz...","tasks.generating_quiz":"Generating quiz...","tasks.live_coding_fullscreen":"Full screen","tasks.live_coding_exit_fullscreen":"Exit full screen","tasks.live_coding_saving":"Saving…","tasks.live_coding_running":"Running…","tasks.live_coding_resize_panes":"Resize editor and console panes","tasks.live_coding_preview":"Preview","tasks.live_coding_preview_refresh":"Refresh","tasks.live_coding_preview_unavailable":"Preview unavailable.","tasks.live_coding_resetting":"Resetting…","tasks.live_coding_reset_confirm":"Reset all files to the starter templates? Unsaved changes will be lost.","tasks.live_coding_save_failed":"Save failed","tasks.live_coding_reset_failed":"Reset failed","tasks.live_coding_run_failed":"Run failed.","tasks.live_coding_run_timeout":"Timed out waiting for checker result.","tasks.live_coding_run_status_error":"Could not load run status.","tasks.live_coding_run_connection_lost":"Lost connection while waiting for checker result.","tasks.live_coding_editor_unavailable":"Editor unavailable","tasks.live_coding_run_command_missing":"Run command is not configured for this task.","tasks.live_coding_empty_output":"(empty)","tasks.live_coding_task_position":"Task %{position}","tasks.correction_request":"correction request","tasks.correction_requests":"correction requests","reefineries.student_interview.show":"show","reefineries.student_interview.hide":"hide","reefineries.student_interview.keep_holding":"Keep holding...","reefineries.student_interview.confirm":"Are you sure?","reefineries.student_interview.time_left":"Time Left:","reefineries.student_interview.hour":"hour","reefineries.student_interview.hours":"hours","reefineries.student_interview.minute":"minute","reefineries.student_interview.minutes":"minutes","reefineries.student_interview.current_progress":"Current progress:","reefineries.student_interview.duration":"Duration:","reefineries.student_interview.need_more_context":"Need more context? access to the project","reefineries.student_interview.instructions":"Instructions:","reefineries.student_interview.submit":"Submit"};
+        return translations[key] || defaultValue || key;
+      };
+    </script>
+      <!-- Prevent flash of white in dark mode -->
+    <script>
+      (function() {
+        // Simple cookie reader that doesn't depend on external libraries
+        function getCookie(name) {
+          var value = "; " + document.cookie;
+          var parts = value.split("; " + name + "=");
+          if (parts.length === 2) return parts.pop().split(";").shift();
+          return null;
+        }
+        
+        // Check if dark mode is enabled via cookie preference
+        var darkModeEnabled = false;
+        
+        // Check cookie preference first (user override)
+        var cookieValue = getCookie('dark_mode_enabled');
+        if (cookieValue === 'true') {
+          darkModeEnabled = true;
+        } else if (cookieValue === 'false') {
+          darkModeEnabled = false;
+        } else {
+          // If no cookie preference, default to disabled (user can toggle it on)
+          darkModeEnabled = false;
+        }
+        
+        // Apply dark mode immediately if enabled
+        if (darkModeEnabled) {
+          document.documentElement.classList.add('dark-mode');
+          // Also add to body when it exists (for immediate effect)
+          if (document.body) {
+            document.body.classList.add('dark-mode');
+          } else {
+            // If body doesn't exist yet, wait for it
+            var observer = new MutationObserver(function(mutations) {
+              if (document.body) {
+                document.body.classList.add('dark-mode');
+                observer.disconnect();
+              }
+            });
+            observer.observe(document.documentElement, { childList: true });
+          }
+        }
+      })();
+    </script>
+      <!-- ChatBot -->
+        <link rel="stylesheet" href="https://clippy.hbtn.io/static/client/css/all.min.css">
+        <script src="https://clippy.hbtn.io/static/client/js/all.min.js"></script>
+      <!-- intro.js for interactive onboarding -->
+        <script src="https://unpkg.com/intro.js/minified/intro.min.js"></script>
+        <link rel="stylesheet" href="https://unpkg.com/intro.js/minified/introjs.min.css" media="screen">
+      <!-- Microsoft Entra ID (MSAL) — load before webpack pack that initializes sign-in -->
+      <!-- React -->
+      <script src="/packs/js/application-08bbf2071afe77814ae5.js"></script>
+      <link rel="stylesheet" href="/packs/css/application-67dc439c.css" media="screen">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+      <!-- Highlight.js for syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/ruby.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/shell.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js"></script>
+  <!-- KaTeX for math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <script>
+    // Initialize highlight.js and KaTeX on page load and for dynamically added content
+    function initializeHighlightAndMath() {
+      // Highlight code blocks
+      if (typeof hljs !== 'undefined') {
+        document.querySelectorAll('pre code').forEach(function(block) {
+          // Skip if already highlighted to avoid warnings
+          if (!block.dataset.highlighted) {
+            hljs.highlightElement(block);
+          }
+        });
+      }
+      
+      // Render math expressions with KaTeX
+      if (typeof katex !== 'undefined') {
+        document.querySelectorAll('.katex-inline, .katex-display').forEach(function(element) {
+          var mathContent = element.getAttribute('data-math');
+          if (mathContent && !element.hasAttribute('data-rendered')) {
+            try {
+              if (element.classList.contains('katex-display')) {
+                katex.render(mathContent, element, { displayMode: true, throwOnError: false });
+              } else {
+                katex.render(mathContent, element, { displayMode: false, throwOnError: false });
+              }
+              element.setAttribute('data-rendered', 'true');
+            } catch (e) {
+              console.error('KaTeX rendering error:', e, 'Content:', mathContent);
+            }
+          }
+        });
+      }
+    }
+    
+    document.addEventListener('DOMContentLoaded', initializeHighlightAndMath);
+    
+    // Also initialize when content is dynamically added (e.g., collapsed sections, tabs)
+    if (typeof jQuery !== 'undefined') {
+      jQuery(document).on('shown.bs.collapse shown.bs.tab', function() {
+        setTimeout(initializeHighlightAndMath, 100);
+      });
+    }
+  </script>
+
+  <style id="googleidentityservice_button_styles">.qJTHM{-moz-user-select:none;-webkit-user-select:none;-ms-user-select:none;color:#202124;direction:ltr;-webkit-touch-callout:none;font-family:Roboto-Regular,arial,sans-serif;-webkit-font-smoothing:antialiased;font-weight:400;margin:0;overflow:hidden;-webkit-text-size-adjust:100%}.ynRLnc{left:-9999px;position:absolute;top:-9999px}.L6cTce{display:none}.bltWBb{overflow-wrap:break-word;word-break:break-word}.hSRGPd{color:#1a73e8;cursor:pointer;font-weight:500;text-decoration:none}.Bz112c-W3lGp{height:16px;width:16px}.Bz112c-E3DyYd{height:20px;width:20px}.Bz112c-r9oPif{height:24px;width:24px}.Bz112c-u2z5K{height:36px;width:36px}.Bz112c-uaxL4e{border-radius:10px}.LgbsSe-Bz112c{display:block}.S9gUrf-YoZ4jf{border:none;margin:0;padding:0}.S9gUrf-YoZ4jf *{border:none;margin:0;padding:0}.fFW7wc-ibnC6b>.aZ2wEe>div{border-color:#4285f4}.P1ekSe-ZMv3u{-webkit-transition:height .2s linear;transition:height .2s linear}.P1ekSe-ZMv3u>div:first-child{background-color:#1a73e8!important;-webkit-transition:width .3s linear;transition:width .3s linear}.P1ekSe-ZMv3u>div:nth-child(2){background-image:-webkit-gradient(linear,left top,right top,from(rgba(255,255,255,.7)),to(rgba(255,255,255,.7))),-webkit-gradient(linear,left top,right top,from(#1a73e8),to(#1a73e8))!important;background-image:-webkit-linear-gradient(left,rgba(255,255,255,.7),rgba(255,255,255,.7)),-webkit-linear-gradient(left,#1a73e8,#1a73e8)!important;background-image:linear-gradient(90deg,rgba(255,255,255,.7),rgba(255,255,255,.7)),linear-gradient(90deg,#1a73e8,#1a73e8)!important}.P1ekSe-ZMv3u>div:nth-child(3){background-image:-webkit-gradient(linear,left top,right top,from(rgba(255,255,255,.7)),to(rgba(255,255,255,.7))),-webkit-gradient(linear,left top,right top,from(#1a73e8),to(#1a73e8))!important;background-image:-webkit-linear-gradient(left,rgba(255,255,255,.7),rgba(255,255,255,.7)),-webkit-linear-gradient(left,#1a73e8,#1a73e8)!important;background-image:linear-gradient(90deg,rgba(255,255,255,.7),rgba(255,255,255,.7)),linear-gradient(90deg,#1a73e8,#1a73e8)!important}.haAclf{display:inline-block}.nsm7Bb-HzV7m-LgbsSe{border-radius:4px;box-sizing:border-box;-webkit-transition:background-color .218s,border-color .218s;transition:background-color .218s,border-color .218s;-moz-user-select:none;-webkit-user-select:none;-ms-user-select:none;-webkit-appearance:none;background-color:#fff;background-image:none;border:1px solid #dadce0;color:#3c4043;cursor:pointer;font-family:Google Sans,arial,sans-serif;font-size:.875rem;height:40px;letter-spacing:.25px;outline:none;overflow:hidden;padding:0 12px;position:relative;text-align:center;vertical-align:middle;white-space:nowrap;width:auto}@media screen and (-ms-high-contrast:active){.nsm7Bb-HzV7m-LgbsSe{border:2px solid windowText;color:windowText}}@media screen and (preferes-contrast:more){.nsm7Bb-HzV7m-LgbsSe{color:#000}}.nsm7Bb-HzV7m-LgbsSe.pSzOP-SxQuSe{font-size:.875rem;height:32px;letter-spacing:.25px;padding:0 10px}.nsm7Bb-HzV7m-LgbsSe.purZT-SxQuSe{font-size:.6875rem;height:20px;letter-spacing:.3px;padding:0 8px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe{padding:0;width:40px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe.pSzOP-SxQuSe{width:32px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe.purZT-SxQuSe{width:20px}.nsm7Bb-HzV7m-LgbsSe.JGcpL-RbRzK{border-radius:20px}.nsm7Bb-HzV7m-LgbsSe.JGcpL-RbRzK.pSzOP-SxQuSe{border-radius:16px}.nsm7Bb-HzV7m-LgbsSe.JGcpL-RbRzK.purZT-SxQuSe{border-radius:10px}.nsm7Bb-HzV7m-LgbsSe.i5vt6e-to915-Ia7Qfc{border:1px solid #8e918f;background-color:#131314;color:#e3e3e3}.nsm7Bb-HzV7m-LgbsSe.MFS4be-Ia7Qfc{border:none;color:#fff}.nsm7Bb-HzV7m-LgbsSe.MFS4be-v3pZbf-Ia7Qfc{background-color:#1a73e8}.nsm7Bb-HzV7m-LgbsSe.MFS4be-JaPV2b-Ia7Qfc{background-color:#202124;color:#e8eaed}@media screen and (prefers-contrast:more){.nsm7Bb-HzV7m-LgbsSe.MFS4be-JaPV2b-Ia7Qfc{color:#fff}}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{height:18px;margin-right:8px;min-width:18px;width:18px}.nsm7Bb-HzV7m-LgbsSe.pSzOP-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{height:14px;min-width:14px;width:14px}.nsm7Bb-HzV7m-LgbsSe.purZT-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{height:10px;min-width:10px;width:10px}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-Bz112c{margin-left:8px;margin-right:-4px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{margin:0;padding:10px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe.pSzOP-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{padding:8px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe.purZT-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{padding:4px}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{border-top-left-radius:3px;border-bottom-left-radius:3px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;-webkit-box-align:center;-webkit-align-items:center;align-items:center;background-color:#fff;height:36px;margin-left:-10px;margin-right:12px;min-width:36px;width:36px}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf .nsm7Bb-HzV7m-LgbsSe-Bz112c,.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf .nsm7Bb-HzV7m-LgbsSe-Bz112c{margin:0;padding:0}.nsm7Bb-HzV7m-LgbsSe.pSzOP-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{height:28px;margin-left:-8px;margin-right:10px;min-width:28px;width:28px}.nsm7Bb-HzV7m-LgbsSe.purZT-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{height:16px;margin-left:-6px;margin-right:8px;min-width:16px;width:16px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{border-radius:3px;margin-left:2px;margin-right:0;padding:0}.nsm7Bb-HzV7m-LgbsSe.JGcpL-RbRzK .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{border-radius:18px}.nsm7Bb-HzV7m-LgbsSe.pSzOP-SxQuSe.JGcpL-RbRzK .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{border-radius:14px}.nsm7Bb-HzV7m-LgbsSe.purZT-SxQuSe.JGcpL-RbRzK .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{border-radius:8px}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-bN97Pc-sM5MNb{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;-webkit-box-align:center;align-items:center;-webkit-flex-direction:row;-webkit-box-orient:horizontal;-webkit-box-direction:normal;flex-direction:row;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;-webkit-flex-wrap:nowrap;flex-wrap:nowrap;height:100%;position:relative;width:100%}.nsm7Bb-HzV7m-LgbsSe .oXtfBe-l4eHX{-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-BPrWId{-webkit-flex-grow:1;-webkit-box-flex:1;flex-grow:1;font-family:Google Sans,arial,sans-serif;font-weight:500;overflow:hidden;text-overflow:ellipsis;vertical-align:top}.nsm7Bb-HzV7m-LgbsSe.purZT-SxQuSe .nsm7Bb-HzV7m-LgbsSe-BPrWId{font-weight:300}.nsm7Bb-HzV7m-LgbsSe .oXtfBe-l4eHX .nsm7Bb-HzV7m-LgbsSe-BPrWId{-webkit-flex-grow:0;-webkit-box-flex:0;flex-grow:0}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-MJoBVe{-webkit-transition:background-color .218s;transition:background-color .218s;bottom:0;left:0;position:absolute;right:0;top:0}.nsm7Bb-HzV7m-LgbsSe:focus,.nsm7Bb-HzV7m-LgbsSe:hover{box-shadow:none;border-color:rgb(210,227,252);outline:none}.nsm7Bb-HzV7m-LgbsSe:focus-within{outline:2px solid #00639b;border-color:transparent}.nsm7Bb-HzV7m-LgbsSe:hover .nsm7Bb-HzV7m-LgbsSe-MJoBVe{background:rgba(66,133,244,.08)}.nsm7Bb-HzV7m-LgbsSe:active .nsm7Bb-HzV7m-LgbsSe-MJoBVe,.nsm7Bb-HzV7m-LgbsSe:focus .nsm7Bb-HzV7m-LgbsSe-MJoBVe{background:rgba(66,133,244,.1)}.nsm7Bb-HzV7m-LgbsSe.i5vt6e-to915-Ia7Qfc:hover .nsm7Bb-HzV7m-LgbsSe-MJoBVe{background:rgba(255,255,255,.08)}.nsm7Bb-HzV7m-LgbsSe.i5vt6e-to915-Ia7Qfc:active .nsm7Bb-HzV7m-LgbsSe-MJoBVe,.nsm7Bb-HzV7m-LgbsSe.i5vt6e-to915-Ia7Qfc:focus .nsm7Bb-HzV7m-LgbsSe-MJoBVe{background:rgba(255,255,255,.12)}.nsm7Bb-HzV7m-LgbsSe.MFS4be-Ia7Qfc:hover .nsm7Bb-HzV7m-LgbsSe-MJoBVe{background:rgba(255,255,255,.24)}.nsm7Bb-HzV7m-LgbsSe.MFS4be-Ia7Qfc:active .nsm7Bb-HzV7m-LgbsSe-MJoBVe,.nsm7Bb-HzV7m-LgbsSe.MFS4be-Ia7Qfc:focus .nsm7Bb-HzV7m-LgbsSe-MJoBVe{background:rgba(255,255,255,.32)}.nsm7Bb-HzV7m-LgbsSe .n1UuX-DkfjY{border-radius:50%;display:-webkit-box;display:-webkit-flex;display:flex;height:20px;margin-left:-4px;margin-right:8px;min-width:20px;width:20px}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId{font-family:Roboto;font-size:12px;text-align:left}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff .fmcmS,.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId .ssJRIf{overflow:hidden;text-overflow:ellipsis}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;-webkit-box-align:center;align-items:center;color:#5f6368;fill:#5f6368;font-size:11px;font-weight:400}.nsm7Bb-HzV7m-LgbsSe.jVeSEe.i5vt6e-to915-Ia7Qfc .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff{color:#c4c7c5;fill:#c4c7c5}.nsm7Bb-HzV7m-LgbsSe.jVeSEe.MFS4be-Ia7Qfc .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff{color:#e8eaed;fill:#e8eaed}@media screen and (prefers-contrast:more){.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff,.nsm7Bb-HzV7m-LgbsSe.jVeSEe.MFS4be-Ia7Qfc .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff{color:#000;fill:#000}}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff .Bz112c{height:18px;margin:-3px -3px -3px 2px;min-width:18px;width:18px}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{border-top-left-radius:0;border-bottom-left-radius:0;border-top-right-radius:3px;border-bottom-right-radius:3px;margin-left:12px;margin-right:-10px}.nsm7Bb-HzV7m-LgbsSe.jVeSEe.JGcpL-RbRzK .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{border-radius:18px}.L5Fo6c-sM5MNb{border:0;display:block;left:0;position:relative;top:0}.L5Fo6c-bF1uUb{border-radius:4px;bottom:0;cursor:pointer;left:0;position:absolute;right:0;top:0}.L5Fo6c-bF1uUb:focus{border:none;outline:none}sentinel{}</style></head>
+  <body class="signed_in env_production dark-mode" translate="no" data-theme-suffix="_black" data-checker-special-theme="">
+      <input type="hidden" id="hbtn-slack-url" value="https://holberton-school-org.slack.com">
+      <nav class="navbar navbar-default navbar-fixed-top topbar visible-xs">
+  <div class="navbar-header">
+    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-mobile" aria-expanded="false">
+      <span class="sr-only">Toggle navigation</span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+    </button>
+
+    <a class="navbar-brand" href="/">
+      <div class="logo"></div>
+</a>  </div>
+
+  <div class="collapse navbar-collapse navigation" id="navbar-mobile">
+    <ul class="nav navbar-nav">
+      
+
+
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="Calendar">
+        <a href="/calendar">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-calendar "></i>
+          </div>
+          <div class="visible-xs">Calendar</div>
+</a>      </li>
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="" id="sidebar-current-projects-item" data-original-title="Projects">
+      <a href="/projects/current">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-code-fork "></i>
+        </div>
+        <div class="visible-xs">Projects</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="My reports">
+        <a href="/users/my_reports">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-sticky-note-o "></i>
+          </div>
+          <div class="visible-xs">My reports</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="QA Reviews I can make">
+        <a href="/corrections/to_review">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-check "></i>
+          </div>
+          <div class="visible-xs">QA Reviews I can make</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="Mock interviews">
+        <a href="/dashboards/my_current_reefineries">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-commenting-o "></i>
+          </div>
+          <div class="visible-xs">Mock interviews</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="Evaluation quizzes">
+        <a href="/dashboards/my_current_evaluation_quizzes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-question "></i>
+          </div>
+          <div class="visible-xs">Evaluation quizzes</div>
+</a>      </li>
+
+    <hr title="My resources">
+
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="" id="sidebar-concepts-item" data-original-title="Concepts">
+      <a href="/concepts">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-file-text "></i>
+        </div>
+        <div class="visible-xs">Concepts</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="" id="sidebar-dashboards-my-containers" data-original-title="Sandboxes">
+        <a href="/user_sandboxes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-terminal "></i>
+          </div>
+          <div class="visible-xs">Sandboxes</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="Tools">
+        <a href="/dashboards/my_tools">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-wrench "></i>
+          </div>
+          <div class="visible-xs">Tools</div>
+</a>      </li>
+
+      <hr title="My campus">
+
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="Peers">
+          <a href="/users/peers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-users "></i>
+            </div>
+            <div class="visible-xs">Peers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="Captain's Logs">
+          <a href="/dashboards/my_captain_log">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-book "></i>
+            </div>
+            <div class="visible-xs">Captain's Logs</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="Officers">
+          <a href="/dashboards/my_officers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-building "></i>
+            </div>
+            <div class="visible-xs">Officers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="Speakers of the Day">
+          <a href="/dashboards/my_speakers_of_the_day">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-microphone "></i>
+            </div>
+            <div class="visible-xs">Speakers of the Day</div>
+</a>        </li>
+
+
+<hr class="visible-xs">
+
+<li>
+    <div data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="Discord">
+      <a href="/auth/discord">
+        <div class="image discord">
+          <div class="inner"></div>
+        </div>
+        <div class="visible-xs">Discord</div>
+</a>    </div>
+
+    <div data-container="body" data-placement="right" data-toggle="modal" data-target="#search-modal" title="Search">
+      <a href="#">
+          <div class="icon" data-toggle="tooltip" data-placement="right" data-container="body" title="" data-original-title="Search">
+            <i aria-hidden="true" class="fa fa-search "></i>
+          </div>
+        <div class="visible-xs">Search</div>
+</a>    </div>
+
+
+    <div id="dark-mode-toggle" data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="Dark mode">
+      <a href="#" onclick="event.preventDefault(); toggleDarkMode(); return false;">
+        <div class="icon" id="dark-mode-icon">
+          <i aria-hidden="true" class="fa fa-sun-o"></i>
+        </div>
+        <div class="visible-xs">Dark mode</div>
+      </a>
+    </div>
+
+
+    <div data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="My Profile">
+      <a href="/users/my_profile">
+          <div class="image ">
+            <div class="inner" style="background-image: url('/images/missing/profile.png')"></div>
+          </div>
+
+        <div class="visible-xs">My Profile</div>
+</a>    </div>
+</li>
+
+
+    </ul>
+  </div>
+</nav>
+
+      <div class="hidden-xs navigation sidebar">
+  <a class="logo-container" id="logo-container" data-container="body" data-placement="right" data-toggle="tooltip" title="" href="/" data-original-title="Home">
+    <div class="logo"></div>
+</a>
+  <ul>
+    
+
+
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="Calendar">
+        <a href="/calendar">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-calendar "></i>
+          </div>
+          <div class="visible-xs">Calendar</div>
+</a>      </li>
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="" id="sidebar-current-projects-item" data-original-title="Projects">
+      <a href="/projects/current">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-code-fork "></i>
+        </div>
+        <div class="visible-xs">Projects</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="My reports">
+        <a href="/users/my_reports">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-sticky-note-o "></i>
+          </div>
+          <div class="visible-xs">My reports</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="QA Reviews I can make">
+        <a href="/corrections/to_review">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-check "></i>
+          </div>
+          <div class="visible-xs">QA Reviews I can make</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="Mock interviews">
+        <a href="/dashboards/my_current_reefineries">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-commenting-o "></i>
+          </div>
+          <div class="visible-xs">Mock interviews</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="Evaluation quizzes">
+        <a href="/dashboards/my_current_evaluation_quizzes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-question "></i>
+          </div>
+          <div class="visible-xs">Evaluation quizzes</div>
+</a>      </li>
+
+    <hr title="My resources">
+
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="" id="sidebar-concepts-item" data-original-title="Concepts">
+      <a href="/concepts">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-file-text "></i>
+        </div>
+        <div class="visible-xs">Concepts</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="" id="sidebar-dashboards-my-containers" data-original-title="Sandboxes">
+        <a href="/user_sandboxes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-terminal "></i>
+          </div>
+          <div class="visible-xs">Sandboxes</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="Tools">
+        <a href="/dashboards/my_tools">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-wrench "></i>
+          </div>
+          <div class="visible-xs">Tools</div>
+</a>      </li>
+
+      <hr title="My campus">
+
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="Peers">
+          <a href="/users/peers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-users "></i>
+            </div>
+            <div class="visible-xs">Peers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="Captain's Logs">
+          <a href="/dashboards/my_captain_log">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-book "></i>
+            </div>
+            <div class="visible-xs">Captain's Logs</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="Officers">
+          <a href="/dashboards/my_officers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-building "></i>
+            </div>
+            <div class="visible-xs">Officers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="Speakers of the Day">
+          <a href="/dashboards/my_speakers_of_the_day">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-microphone "></i>
+            </div>
+            <div class="visible-xs">Speakers of the Day</div>
+</a>        </li>
+
+
+<hr class="visible-xs">
+
+<li>
+    <div data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="Discord">
+      <a href="/auth/discord">
+        <div class="image discord">
+          <div class="inner"></div>
+        </div>
+        <div class="visible-xs">Discord</div>
+</a>    </div>
+
+    <div data-container="body" data-placement="right" data-toggle="modal" data-target="#search-modal" title="Search">
+      <a href="#">
+          <div class="icon" data-toggle="tooltip" data-placement="right" data-container="body" title="" data-original-title="Search">
+            <i aria-hidden="true" class="fa fa-search "></i>
+          </div>
+        <div class="visible-xs">Search</div>
+</a>    </div>
+
+
+    <div id="dark-mode-toggle" data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="Dark mode">
+      <a href="#" onclick="event.preventDefault(); toggleDarkMode(); return false;">
+        <div class="icon" id="dark-mode-icon">
+          <i aria-hidden="true" class="fa fa-moon-o "></i>
+        </div>
+        <div class="visible-xs">Dark mode</div>
+      </a>
+    </div>
+
+
+    <div data-container="body" data-placement="right" data-toggle="tooltip" title="" data-original-title="My Profile">
+      <a href="/users/my_profile">
+          <div class="image ">
+            <div class="inner" style="background-image: url('/images/missing/profile.png')"></div>
+          </div>
+
+        <div class="visible-xs">My Profile</div>
+</a>    </div>
+</li>
+
+
+  </ul>
+</div>
+
+    <main>
+      <div id="layout-bars">
+        
+        
+        
+      </div>
+      <article class="">
+        
+
+<div class="project row container-max" id="project-show-container" data-integrity-initialized="1">
+
+
+    <div class="sm-gap">
+    <div data-react-class="projects/ProjectHeader" data-react-props="{&quot;metadata&quot;:{&quot;level&quot;:&quot;Novice&quot;,&quot;author&quot;:&quot;Javier Valenzani&quot;,&quot;weight&quot;:1,&quot;migrated_to_sasheck&quot;:true,&quot;team&quot;:{&quot;in_team_of&quot;:3,&quot;members&quot;:[&quot;Sara Rebati&quot;,&quot;Valentin Planchon&quot;,&quot;Damien Rossi&quot;]},&quot;correction&quot;:{&quot;released&quot;:true,&quot;requires_manual_correction&quot;:true,&quot;manual_done_by&quot;:&quot;Kevin Viais&quot;,&quot;manual_done_at&quot;:&quot;2026-02-26T15:29:37.000+01:00&quot;}},&quot;project&quot;:{&quot;completion&quot;:100.0,&quot;id&quot;:3210,&quot;index&quot;:0,&quot;isAccessible&quot;:true,&quot;isOptional&quot;:false,&quot;imagePath&quot;:&quot;/assets/pathway/001_color-bb105595db22648e67fe1bf13ccc170165764f9c481034cdfd49dbb416af34af.png&quot;,&quot;name&quot;:&quot;HBnB - UML&quot;,&quot;score&quot;:{&quot;mandatory&quot;:96.25,&quot;optional&quot;:0.0},&quot;tasksCount&quot;:0,&quot;correctionType&quot;:&quot;only_manual&quot;},&quot;showMetadata&quot;:true,&quot;slackLink&quot;:null,&quot;tags&quot;:[],&quot;videoRoomLink&quot;:null}" data-react-cache-id="projects/ProjectHeader-0"><div class="panel panel-tile project-header"><div class="panel-body" style="align-items: center; display: flex;"><div class="pathway" style="padding: 16px;"><div class="project-circle project-circle-on-tile" style="border-radius: 100%; height: 150px; margin: auto; padding: 5px; width: 150px;"><div data-test-id="CircularProgressbarWithChildren"><div style="position: relative; width: 100%; height: 100%;"><svg class="CircularProgressbar " viewBox="0 0 100 100" data-test-id="CircularProgressbar" style="height: 140px; vertical-align: middle; width: 140px;"><path class="CircularProgressbar-trail" d="
+      M 50,50
+      m 0,-48.5
+      a 48.5,48.5 0 1 1 0,97
+      a 48.5,48.5 0 1 1 0,-97
+    " stroke-width="3" fill-opacity="0" style="stroke-dasharray: 304.734px, 304.734px; stroke-dashoffset: 0px;"></path><path class="CircularProgressbar-path" d="
+      M 50,50
+      m 0,-48.5
+      a 48.5,48.5 0 1 1 0,97
+      a 48.5,48.5 0 1 1 0,-97
+    " stroke-width="3" fill-opacity="0" style="stroke-dasharray: 304.734px, 304.734px; stroke-dashoffset: 0px;"></path></svg><div data-test-id="CircularProgressbarWithChildren__children" style="position: absolute; width: 100%; height: 100%; margin-top: -100%; display: flex; flex-direction: column; justify-content: center; align-items: center;"><div class="position-relative"><div class="align-items-center d-flex justify-content-center project-circle-body active" style="border-radius: 100%; height: 124px; width: 124px;"><img alt="Project badge" src="/assets/pathway/001_color-bb105595db22648e67fe1bf13ccc170165764f9c481034cdfd49dbb416af34af.png" width="60%"></div><div class="p-1 position-absolute project-circle-score text-center" style="border-radius: 10px; width: auto; max-width: 100%; min-width: 120px; left: 50%; transform: translateX(-50%);"><span data-container="body" data-html="false" data-placement="auto top" data-toggle="tooltip" title="" data-original-title="Score Mandatory Tasks"><span class="d-block">96.25%</span></span></div></div></div></div></div></div></div><div class="project-info" style="flex-basis: 100%; margin: 16px;"><h1 style="margin: 0px;">HBnB - UML</h1><ul class="list-group metadata" id="project-metadata"><li class="list-group-item"><i aria-hidden="true" class="fa fa-level-up fa-fw"></i> Novice</li><li class="list-group-item"><i aria-hidden="true" class="fa fa-user fa-fw"></i> By: Javier Valenzani</li><li class="list-group-item"><i aria-hidden="true" class="fa fa-cog fa-fw"></i> Weight: 1</li><li class="list-group-item"><i aria-hidden="true" class="fa fa-users fa-fw"></i> Project to be done in teams of 3 people 3 to ((your team: ) Sara Rebati, Valentin Planchon, Damien Rossi)</li><li class="list-group-item"><i aria-hidden="true" class="fa fa-check-square fa-fw"></i> Manual QA review was done by Kevin Viais &lt;span class="translation_missing" title="translation missing: en.projects.metadata.on"&gt;On&lt;/span&gt; <span data-container="body" data-html="false" data-placement="auto top" data-toggle="tooltip" title="" data-original-title="2026-02-26 15:29 (GMT+01:00)"><span class="datetime">Feb 26, 2026 3:29 PM</span></span></li></ul></div></div></div></div>
+  </div>
+
+
+    
+
+  <div id="project_id" class="d-none" data-project-id="3210"></div>
+
+
+    <div>
+      <div class="tab-content mt-4">
+        <div role="tabpanel" class="tab-pane active" id="description">
+              <div class="panel panel-default">
+    <div class="panel-body">
+      <p>
+        <em>For this project, we expect you to look at these concepts:</em>
+      </p>
+
+      <ul>
+          <li>
+            <a target="_blank" href="/concepts/1158">Software Architecture Patterns - Layered Architecture in Python</a>
+          </li>
+          <li>
+            <a target="_blank" href="/concepts/1159">OOP - Single Responsibility Principle</a>
+          </li>
+          <li>
+            <a target="_blank" href="/concepts/1160">OOP - Open-Closed Principle</a>
+          </li>
+          <li>
+            <a target="_blank" href="/concepts/1161">OOP - Liskov Substitution Principle</a>
+          </li>
+          <li>
+            <a target="_blank" href="/concepts/1162">OOP - Interface Segregation Principle</a>
+          </li>
+          <li>
+            <a target="_blank" href="/concepts/1163">OOP - Dependency Inversion Principle</a>
+          </li>
+          <li>
+            <a target="_blank" href="/concepts/1166">OOP - Introduction to UML</a>
+          </li>
+          <li>
+            <a target="_blank" href="/concepts/1216">OOP - SOLID Principles</a>
+          </li>
+      </ul>
+    </div>
+  </div>
+
+
+          <div class="panel panel-default position-relative" id="project-description">
+  <div class="panel-body text-justify">
+    <div class="project-description-markdown" data-markdown="true" data-markdown-converted="true"><script type="application/json" class="project-markdown-data">"### Part 1: Technical Documentation\r\n\r\n#### Context and Objective\r\n\r\nIn this initial phase, you will focus on creating comprehensive technical documentation that will serve as the foundation for the development of the HBnB Evolution application. This documentation will help in understanding the overall architecture, the detailed design of the business logic, and the interactions within the system.\r\n\r\n\r\n#### Problem Description\r\n\r\nYou are tasked with documenting the architecture and design of a simplified version of an AirBnB-like application, named HBnB Evolution. The application will allow users to perform the following primary operations:\r\n\r\n1. **User Management**: Users can register, update their profiles, and be identified as either regular users or administrators.\r\n2. **Place Management**: Users can list properties (places) they own, specifying details such as name, description, price, and location (latitude and longitude). Each place can also have a list of amenities.\r\n3. **Review Management**: Users can leave reviews for places they have visited, including a rating and a comment.\r\n4. **Amenity Management**: The application will manage amenities that can be associated with places.\r\n\r\n#### Business Rules and Requirements\r\n\r\n1. **User Entity**\r\n   - Each user has a `first name`, `last name`, `email`, and `password`.\r\n   - Users can be identified as administrators through a `boolean` attribute.\r\n   - Users should be able to register, update their profile information, and be deleted.\r\n\r\n2. **Place Entity**\r\n   - Each place has a `title`, `description`, `price`, `latitude`, and `longitude`.\r\n   - Places are associated with the user who created them (`owner`).\r\n   - Places can have a **list of amenities**.\r\n   - Places can be created, updated, deleted, and listed.\r\n\r\n3. **Review Entity**\r\n   - Each review is associated with a specific `place` and `user`, and includes a `rating` and `comment`.\r\n   - Reviews can be created, updated, deleted, and listed by place.\r\n\r\n4. **Amenity Entity**\r\n   - Each amenity has a `name`, and `description`.\r\n   - Amenities can be created, updated, deleted, and listed.\r\n\r\n\u003e - Each object should be uniquely identified by a ID.\r\n\u003e - For audit reasons, the creation and update datetime should be registered for all entities.\r\n\r\n\r\n#### **Architecture and Layers**\r\n\r\n- The application follows a layered architecture divided into:\r\n    - **Presentation Layer**: This includes the services and API through which users interact with the system.\r\n    - **Business Logic Layer**: This contains the models and the core logic of the application.\r\n    - **Persistence Layer**: This is responsible for storing and retrieving data from the database.\r\n\r\n#### **Persistence**\r\n    \r\n- All data will be persisted in a database, which will be specified and implemented in Part 3 of the project.\r\n\r\n#### Tasks\r\n\r\n1. **High-Level Package Diagram**\r\n   - Create a high-level package diagram that illustrates the three-layer architecture of the application and the communication between these layers via the facade pattern.\r\n\r\n2. **Detailed Class Diagram for Business Logic Layer**\r\n   - Design a detailed class diagram for the Business Logic layer, focusing on the User, Place, Review, and Amenity entities, including their attributes, methods, and relationships. Ensure to include the relationships between Places and Amenities.\r\n\r\n3. **Sequence Diagrams for API Calls**\r\n   - Develop sequence diagrams for at least four different API calls to show the interaction between the layers and the flow of information. Suggested API calls include user registration, place creation, review submission, and fetching a list of places.\r\n\r\n4. **Documentation Compilation**\r\n   - Compile all diagrams and explanatory notes into a comprehensive technical document.\r\n\r\n#### Conditions and Constraints\r\n\r\n- The documentation must clearly represent the interactions and flow of data between the different layers of the application.\r\n- Use UML notation for all diagrams to ensure consistency and clarity.\r\n- The business rules and requirements outlined above must be reflected accurately in the diagrams.\r\n- Ensure that the diagrams are detailed enough to guide the implementation phase in the next parts of the project.\r\n\r\n\r\n#### Resources:\r\n\r\n- UML Basics\r\n\r\n    - [[Concept Page] OOP - Introduction to UML](https://intranet.hbtn.io/concepts/1166)\r\n\r\n- Package Diagrams\r\n\r\n    - [UML Package Diagram Overview](/rltoken/TwbMUc103_TTSmUJ2PJ75g)\r\n    - [UML Package Diagrams Guide](/rltoken/cmtzgEn1nV70oHy5yVyXtQ)\r\n\r\n- Class Diagrams\r\n\r\n    - [UML Class Diagram Tutorial](/rltoken/QeY8b_kDd8LvXn0UrUQf1w)\r\n    - [How to Draw UML Class Diagrams](/rltoken/V9C_7aQidACV2TZv6W3aoQ)\r\n\r\n- Sequence Diagrams\r\n\r\n    - [UML Sequence Diagram Tutorial](/rltoken/JLXWY9rghHDqvehB0bmw8g)\r\n    - [Understanding Sequence Diagrams](/rltoken/fGZTiA0jmClwNuP9RIYDcA)\r\n\r\n- General Diagram Tools\r\n\r\n    - [Mermaid.js Documentation](/rltoken/ntmP_DqeGZ6nnCIc1hjCvA)\r\n    - [draw.io](/rltoken/6ZbmaR6TyvcasnjkewTGQQ)\r\n\r\n\r\n\r\n#### Expected Outcome\r\n\r\nBy the end of this part, you should have a complete set of technical documentation that provides a clear and detailed blueprint for the HBnB Evolution application. This documentation will not only guide you through the implementation phases but also ensure that you have a solid understanding of the application's design and architecture.\r\n\r\nGood luck, and remember to leverage the provided resources and your own research to overcome any challenges you encounter!"</script><div class="project-description-content" data-markdown-converted="true"><h3 id="part1technicaldocumentation">Part 1: Technical Documentation</h3>
+<h4 id="contextandobjective">Context and Objective</h4>
+<p>In this initial phase, you will focus on creating comprehensive technical documentation that will serve as the foundation for the development of the HBnB Evolution application. This documentation will help in understanding the overall architecture, the detailed design of the business logic, and the interactions within the system.</p>
+<h4 id="problemdescription">Problem Description</h4>
+<p>You are tasked with documenting the architecture and design of a simplified version of an AirBnB-like application, named HBnB Evolution. The application will allow users to perform the following primary operations:</p>
+<ol>
+<li><strong>User Management</strong>: Users can register, update their profiles, and be identified as either regular users or administrators.</li>
+<li><strong>Place Management</strong>: Users can list properties (places) they own, specifying details such as name, description, price, and location (latitude and longitude). Each place can also have a list of amenities.</li>
+<li><strong>Review Management</strong>: Users can leave reviews for places they have visited, including a rating and a comment.</li>
+<li><strong>Amenity Management</strong>: The application will manage amenities that can be associated with places.</li>
+</ol>
+<h4 id="businessrulesandrequirements">Business Rules and Requirements</h4>
+<ol>
+<li><strong>User Entity</strong></li>
+</ol>
+<ul>
+<li>Each user has a <code>first name</code>, <code>last name</code>, <code>email</code>, and <code>password</code>.</li>
+<li>Users can be identified as administrators through a <code>boolean</code> attribute.</li>
+<li>Users should be able to register, update their profile information, and be deleted.</li>
+</ul>
+<ol>
+<li><strong>Place Entity</strong></li>
+</ol>
+<ul>
+<li>Each place has a <code>title</code>, <code>description</code>, <code>price</code>, <code>latitude</code>, and <code>longitude</code>.</li>
+<li>Places are associated with the user who created them (<code>owner</code>).</li>
+<li>Places can have a <strong>list of amenities</strong>.</li>
+<li>Places can be created, updated, deleted, and listed.</li>
+</ul>
+<ol>
+<li><strong>Review Entity</strong></li>
+</ol>
+<ul>
+<li>Each review is associated with a specific <code>place</code> and <code>user</code>, and includes a <code>rating</code> and <code>comment</code>.</li>
+<li>Reviews can be created, updated, deleted, and listed by place.</li>
+</ul>
+<ol>
+<li><strong>Amenity Entity</strong></li>
+</ol>
+<ul>
+<li>Each amenity has a <code>name</code>, and <code>description</code>.</li>
+<li>Amenities can be created, updated, deleted, and listed.</li>
+</ul>
+<blockquote>
+  <ul>
+  <li>Each object should be uniquely identified by a ID.</li>
+  <li>For audit reasons, the creation and update datetime should be registered for all entities.</li>
+  </ul>
+</blockquote>
+<h4 id="architectureandlayers"><strong>Architecture and Layers</strong></h4>
+<ul>
+<li>The application follows a layered architecture divided into:<ul>
+<li><strong>Presentation Layer</strong>: This includes the services and API through which users interact with the system.</li>
+<li><strong>Business Logic Layer</strong>: This contains the models and the core logic of the application.</li>
+<li><strong>Persistence Layer</strong>: This is responsible for storing and retrieving data from the database.</li></ul></li>
+</ul>
+<h4 id="persistence"><strong>Persistence</strong></h4>
+<ul>
+<li>All data will be persisted in a database, which will be specified and implemented in Part 3 of the project.</li>
+</ul>
+<h4 id="tasks">Tasks</h4>
+<ol>
+<li><strong>High-Level Package Diagram</strong></li>
+</ol>
+<ul>
+<li>Create a high-level package diagram that illustrates the three-layer architecture of the application and the communication between these layers via the facade pattern.</li>
+</ul>
+<ol>
+<li><strong>Detailed Class Diagram for Business Logic Layer</strong></li>
+</ol>
+<ul>
+<li>Design a detailed class diagram for the Business Logic layer, focusing on the User, Place, Review, and Amenity entities, including their attributes, methods, and relationships. Ensure to include the relationships between Places and Amenities.</li>
+</ul>
+<ol>
+<li><strong>Sequence Diagrams for API Calls</strong></li>
+</ol>
+<ul>
+<li>Develop sequence diagrams for at least four different API calls to show the interaction between the layers and the flow of information. Suggested API calls include user registration, place creation, review submission, and fetching a list of places.</li>
+</ul>
+<ol>
+<li><strong>Documentation Compilation</strong></li>
+</ol>
+<ul>
+<li>Compile all diagrams and explanatory notes into a comprehensive technical document.</li>
+</ul>
+<h4 id="conditionsandconstraints">Conditions and Constraints</h4>
+<ul>
+<li>The documentation must clearly represent the interactions and flow of data between the different layers of the application.</li>
+<li>Use UML notation for all diagrams to ensure consistency and clarity.</li>
+<li>The business rules and requirements outlined above must be reflected accurately in the diagrams.</li>
+<li>Ensure that the diagrams are detailed enough to guide the implementation phase in the next parts of the project.</li>
+</ul>
+<h4 id="resources">Resources:</h4>
+<ul>
+<li><p>UML Basics</p>
+<ul>
+<li><a href="https://intranet.hbtn.io/concepts/1166" target="_blank" rel="noopener noreferrer">[Concept Page] OOP - Introduction to UML</a></li></ul></li>
+<li><p>Package Diagrams</p>
+<ul>
+<li><a href="/rltoken/TwbMUc103_TTSmUJ2PJ75g" target="_blank" rel="noopener noreferrer">UML Package Diagram Overview</a></li>
+<li><a href="/rltoken/cmtzgEn1nV70oHy5yVyXtQ" target="_blank" rel="noopener noreferrer">UML Package Diagrams Guide</a></li></ul></li>
+<li><p>Class Diagrams</p>
+<ul>
+<li><a href="/rltoken/QeY8b_kDd8LvXn0UrUQf1w" target="_blank" rel="noopener noreferrer">UML Class Diagram Tutorial</a></li>
+<li><a href="/rltoken/V9C_7aQidACV2TZv6W3aoQ" target="_blank" rel="noopener noreferrer">How to Draw UML Class Diagrams</a></li></ul></li>
+<li><p>Sequence Diagrams</p>
+<ul>
+<li><a href="/rltoken/JLXWY9rghHDqvehB0bmw8g" target="_blank" rel="noopener noreferrer">UML Sequence Diagram Tutorial</a></li>
+<li><a href="/rltoken/fGZTiA0jmClwNuP9RIYDcA" target="_blank" rel="noopener noreferrer">Understanding Sequence Diagrams</a></li></ul></li>
+<li><p>General Diagram Tools</p>
+<ul>
+<li><a href="/rltoken/ntmP_DqeGZ6nnCIc1hjCvA" target="_blank" rel="noopener noreferrer">Mermaid.js Documentation</a></li>
+<li><a href="/rltoken/6ZbmaR6TyvcasnjkewTGQQ" target="_blank" rel="noopener noreferrer">draw.io</a></li></ul></li>
+</ul>
+<h4 id="expectedoutcome">Expected Outcome</h4>
+<p>By the end of this part, you should have a complete set of technical documentation that provides a clear and detailed blueprint for the HBnB Evolution application. This documentation will not only guide you through the implementation phases but also ensure that you have a solid understanding of the application's design and architecture.</p>
+<p>Good luck, and remember to leverage the provided resources and your own research to overcome any challenges you encounter!</p></div></div>
+  </div>
+</div>
+        </div>
+      </div>
+    </div>
+
+          
+  <div class="d-flex justify-content-between align-items-center gap flex-wrap" id="task-heading-row" style="margin-bottom: 1rem;">
+    <h2 id="task-container" class="mt-0 mb-0">Tasks</h2>
+        <div class="report-issue-tasks-heading" style="flex-shrink: 0; margin-left: auto;">
+      <button type="button" class="btn btn-default btn-sm" data-toggle="modal" data-target="#report-issue-modal">
+        <i class="glyphicon glyphicon-send" aria-hidden="true"></i>
+        Report an issue
+      </button>
+    </div>
+
+  <div class="modal fade" id="report-issue-modal" tabindex="-1" role="dialog" aria-labelledby="report-issue-title">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <form action="/projects/3210/issue_reports" accept-charset="UTF-8" method="post"><input type="hidden" name="authenticity_token" value="5zTCvIZqCIEF6FH_hpafjqLifwaBUUgpnlH8_GdbDApHPebkukyfCKYh33TwZboiGZzyiZMIvN4JZlR1wREqHA" autocomplete="off">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+            <h4 class="modal-title" id="report-issue-title">Report an issue</h4>
+          </div>
+          <div class="modal-body">
+            <p class="text-muted">Your message is sent to the academic team. Please be specific so we can fix it quickly.</p>
+            <div class="form-group">
+              <label for="issue_task_id">Related task (optional)</label>
+              <input type="hidden" name="task_index" id="issue_task_index" value="" autocomplete="off">
+              <select name="task_id" id="issue_task_id" class="form-control">
+                <option value="">Not specific to one task</option>
+                  <option value="31645" data-task-index="0">High-Level Package Diagram</option>
+                  <option value="31646" data-task-index="1">Detailed Class Diagram for Business Logic Layer</option>
+                  <option value="31647" data-task-index="2">Sequence Diagrams for API Calls</option>
+                  <option value="31648" data-task-index="3">Documentation Compilation</option>
+              </select>
+              <script>
+                (function () {
+                  var sel = document.getElementById('issue_task_id');
+                  var hid = document.getElementById('issue_task_index');
+                  if (!sel || !hid) return;
+                  function sync() {
+                    var opt = sel.options[sel.selectedIndex];
+                    hid.value = opt && opt.getAttribute('data-task-index') != null ? opt.getAttribute('data-task-index') : '';
+                  }
+                  sel.addEventListener('change', sync);
+                  sync();
+                })();
+              </script>
+            </div>
+            <div class="form-group">
+              <label for="issue_category">What kind of problem is it?</label>
+              <select name="category" id="issue_category" class="form-control" required="">
+                <option value="">Choose a category…</option>
+                  <option value="resources">Problem with resources / links</option>
+                  <option value="content">Problem with content / instructions</option>
+                  <option value="checker">Problem with the checker</option>
+                  <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="issue_message">Describe the issue</label>
+              <textarea name="message" id="issue_message" class="form-control" rows="5" required="" maxlength="10000" placeholder="What went wrong? Which task, link, or checker output (if applicable)?"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Send report</button>
+          </div>
+</form>      </div>
+    </div>
+  </div>
+
+  </div>
+
+  <div class="col-sm-12 col-md-12 col-lg-8 xol-xl-9" data-current-task-index="1" data-total-tasks="4">
+    <!-- All Tasks Display (initially hidden, shown one at a time via JS) -->
+      <div class="task-container" data-role="task31645" data-position="1" id="task-num-0" style="display: none;">
+        <div class="panel panel-default task-card " id="task-31645">
+  <span id="user_id" data-id="12286"></span>
+
+  <div class="panel-heading panel-heading-actions">
+    <h3 class="panel-title" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <span>0. High-Level Package Diagram</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="btn btn-link task-help-icon" data-task-id="31645" data-batch-id="1109" data-toggle="modal" data-target="#task-31645-users-done-modal" data-placement="left" title="Help - Who has already finished the task" style="padding: 0; color: #666; text-decoration: none; font-size: inherit; vertical-align: baseline;">
+            <i class="fa fa-users" style="font-size: inherit;"></i>
+          </button>
+      </div>
+    </h3>
+  </div>
+
+  <div class="panel-body">
+    <span id="user_id" data-id="12286"></span>
+
+    <!-- Progress vs Score -->
+
+    <!-- Task Body -->
+    <div class="task-description-markdown" data-markdown="true" data-markdown-converted="true"><script type="application/json" class="task-markdown-data">"#### Objective\r\nCreate a high-level package diagram that illustrates the three-layer architecture of the HBnB application and the communication between these layers via the facade pattern. This diagram will provide a conceptual overview of how the different components of the application are organized and how they interact with each other.\r\n\r\n#### Description\r\nIn this task, you will develop a package diagram that visually represents the structure of the application, focusing on its three main layers:\r\n\r\n1. **Presentation Layer (Services, API):** This layer handles the interaction between the user and the application. It includes all the services and APIs that are exposed to the users.\r\n\r\n2. **Business Logic Layer (Models):** This layer contains the core business logic and the models that represent the entities in the system (e.g., User, Place, Review, Amenity).\r\n\r\n3. **Persistence Layer:** This layer is responsible for data storage and retrieval, interacting directly with the database.\r\n\r\nYour diagram should clearly show the three layers, the components within each layer, and the communication pathways between them. The facade pattern should be represented as the interface through which the layers interact.\r\n\r\n#### Steps to Complete the Task\r\n\r\n1. **Understand the Layered Architecture**\r\n  - Review the concept of layered architecture and how it is used to organize an application.\r\n  - Understand the responsibilities of each layer in the context of the HBnB application.\r\n\r\n2. **Research the Facade Pattern**\r\n  - Familiarize yourself with the facade design pattern and how it simplifies interactions between layers by providing a unified interface.\r\n\r\n3. **Identify Key Components**\r\n  - Identify the key components that belong to each layer:\r\n      - **Presentation Layer:** Services, API endpoints.\r\n      - **Business Logic Layer:** Core models (User, Place, Review, Amenity).\r\n      - **Persistence Layer:** Database access objects or repositories.\r\n\r\n4. **Draft the Package Diagram**\r\n  - Create a draft of your package diagram, showing the three layers and their components.\r\n  - Indicate the communication pathways between layers via the facade pattern.\r\n  - Ensure that the diagram is clear, logical, and easy to understand.\r\n\r\n5. **Review and Refine**\r\n  - Review your diagram to ensure that it accurately represents the application's architecture.\r\n  - Make any necessary adjustments to improve clarity and completeness.\r\n\r\n#### Example of a generic package diagram using Mermaid.js:\r\n\r\n```mermaid\r\nclassDiagram\r\nclass PresentationLayer {\r\n    \u003c\u003cInterface\u003e\u003e\r\n    +ServiceAPI\r\n}\r\nclass BusinessLogicLayer {\r\n    +ModelClasses\r\n}\r\nclass PersistenceLayer {\r\n    +DatabaseAccess\r\n}\r\nPresentationLayer --\u003e BusinessLogicLayer : Facade Pattern\r\nBusinessLogicLayer --\u003e PersistenceLayer : Database Operations\r\n```\r\n\r\n### **Learning Resources**\r\n\r\n- [[Concept Page] Software Architecture Patterns - Layered Architecture in Python](https://intranet.hbtn.io/concepts/1158)\r\n- [Facade Pattern Overview](/rltoken/Cbvx3wsffPH9GpvWf3N2SA)\r\n- [UML Package Diagram Guide](/rltoken/cmtzgEn1nV70oHy5yVyXtQ)\r\n- [UML Package Diagram Overview](/rltoken/TwbMUc103_TTSmUJ2PJ75g)\r\n\r\n#### Deliverables\r\n\r\n- **High-Level Package Diagram:**\r\n  - A clear, well-organized package diagram showing the three layers (Presentation, Business Logic, Persistence).\r\n  - Communication pathways between layers via the facade pattern.\r\n  \r\n- **Explanatory Notes:**\r\n  - A brief description of each layer and its responsibilities.\r\n  - Explanation of how the facade pattern facilitates communication between the layers.\r\n\r\n#### Recommendations\r\n\r\n- **Start Simple:** Begin with a basic structure, then refine it as you understand the relationships and components better.\r\n- **Use Mermaid.js:** If you are comfortable with coding, Mermaid.js is a great option for creating diagrams as part of your project documentation. It’s especially useful for version control and iterative development.\r\n- **Seek Feedback:** Once your diagram is drafted, get feedback from peers or tutors to ensure clarity and accuracy.\r\n- **Document As You Go:** Keep notes on your design decisions, as these will be useful when you compile your final documentation."</script><div class="task-description-content" data-markdown-converted="true"><h4 id="objective">Objective</h4>
+<p>Create a high-level package diagram that illustrates the three-layer architecture of the HBnB application and the communication between these layers via the facade pattern. This diagram will provide a conceptual overview of how the different components of the application are organized and how they interact with each other.</p>
+<h4 id="description">Description</h4>
+<p>In this task, you will develop a package diagram that visually represents the structure of the application, focusing on its three main layers:</p>
+<ol>
+<li><p><strong>Presentation Layer (Services, API):</strong> This layer handles the interaction between the user and the application. It includes all the services and APIs that are exposed to the users.</p></li>
+<li><p><strong>Business Logic Layer (Models):</strong> This layer contains the core business logic and the models that represent the entities in the system (e.g., User, Place, Review, Amenity).</p></li>
+<li><p><strong>Persistence Layer:</strong> This layer is responsible for data storage and retrieval, interacting directly with the database.</p></li>
+</ol>
+<p>Your diagram should clearly show the three layers, the components within each layer, and the communication pathways between them. The facade pattern should be represented as the interface through which the layers interact.</p>
+<h4 id="stepstocompletethetask">Steps to Complete the Task</h4>
+<ol>
+<li><strong>Understand the Layered Architecture</strong></li>
+</ol>
+<ul>
+<li>Review the concept of layered architecture and how it is used to organize an application.</li>
+<li>Understand the responsibilities of each layer in the context of the HBnB application.</li>
+</ul>
+<ol>
+<li><strong>Research the Facade Pattern</strong></li>
+</ol>
+<ul>
+<li>Familiarize yourself with the facade design pattern and how it simplifies interactions between layers by providing a unified interface.</li>
+</ul>
+<ol>
+<li><strong>Identify Key Components</strong></li>
+</ol>
+<ul>
+<li>Identify the key components that belong to each layer:<ul>
+<li><strong>Presentation Layer:</strong> Services, API endpoints.</li>
+<li><strong>Business Logic Layer:</strong> Core models (User, Place, Review, Amenity).</li>
+<li><strong>Persistence Layer:</strong> Database access objects or repositories.</li></ul></li>
+</ul>
+<ol>
+<li><strong>Draft the Package Diagram</strong></li>
+</ol>
+<ul>
+<li>Create a draft of your package diagram, showing the three layers and their components.</li>
+<li>Indicate the communication pathways between layers via the facade pattern.</li>
+<li>Ensure that the diagram is clear, logical, and easy to understand.</li>
+</ul>
+<ol>
+<li><strong>Review and Refine</strong></li>
+</ol>
+<ul>
+<li>Review your diagram to ensure that it accurately represents the application's architecture.</li>
+<li>Make any necessary adjustments to improve clarity and completeness.</li>
+</ul>
+<h4 id="exampleofagenericpackagediagramusingmermaidjs">Example of a generic package diagram using Mermaid.js:</h4>
+<pre><code class="mermaid language-mermaid">classDiagram
+class PresentationLayer {
+    &lt;&lt;Interface&gt;&gt;
+    +ServiceAPI
+}
+class BusinessLogicLayer {
+    +ModelClasses
+}
+class PersistenceLayer {
+    +DatabaseAccess
+}
+PresentationLayer --&gt; BusinessLogicLayer : Facade Pattern
+BusinessLogicLayer --&gt; PersistenceLayer : Database Operations
+</code></pre>
+<h3 id="learningresources"><strong>Learning Resources</strong></h3>
+<ul>
+<li><a href="https://intranet.hbtn.io/concepts/1158" target="_blank" rel="noopener noreferrer">[Concept Page] Software Architecture Patterns - Layered Architecture in Python</a></li>
+<li><a href="/rltoken/Cbvx3wsffPH9GpvWf3N2SA" target="_blank" rel="noopener noreferrer">Facade Pattern Overview</a></li>
+<li><a href="/rltoken/cmtzgEn1nV70oHy5yVyXtQ" target="_blank" rel="noopener noreferrer">UML Package Diagram Guide</a></li>
+<li><a href="/rltoken/TwbMUc103_TTSmUJ2PJ75g" target="_blank" rel="noopener noreferrer">UML Package Diagram Overview</a></li>
+</ul>
+<h4 id="deliverables">Deliverables</h4>
+<ul>
+<li><p><strong>High-Level Package Diagram:</strong></p></li>
+<li><p>A clear, well-organized package diagram showing the three layers (Presentation, Business Logic, Persistence).</p></li>
+<li><p>Communication pathways between layers via the facade pattern.</p></li>
+<li><p><strong>Explanatory Notes:</strong></p></li>
+<li><p>A brief description of each layer and its responsibilities.</p></li>
+<li><p>Explanation of how the facade pattern facilitates communication between the layers.</p></li>
+</ul>
+<h4 id="recommendations">Recommendations</h4>
+<ul>
+<li><strong>Start Simple:</strong> Begin with a basic structure, then refine it as you understand the relationships and components better.</li>
+<li><strong>Use Mermaid.js:</strong> If you are comfortable with coding, Mermaid.js is a great option for creating diagrams as part of your project documentation. It’s especially useful for version control and iterative development.</li>
+<li><strong>Seek Feedback:</strong> Once your diagram is drafted, get feedback from peers or tutors to ensure clarity and accuracy.</li>
+<li><strong>Document As You Go:</strong> Keep notes on your design decisions, as these will be useful when you compile your final documentation.</li>
+</ul></div></div>
+
+    <!-- Technical information (Repo) - inside task description -->
+      <div class="list-group-item">
+        <p><strong>Repo:</strong></p>
+        <ul>
+          <li>GitHub repository: <code>holbertonschool-hbnb</code></li>
+            <li>Directory: <code>part1</code></li>
+        </ul>
+      </div>
+  </div>
+
+  
+
+
+  <!-- Score container - full width at the end (only when task has online checks) -->
+    
+    <div class="task-score-block">
+      <h4 class="task-section-heading">Score of the task</h4>
+      <div id="task-31645-score-info-container" class="task-result-toggle task-score-in-description" data-task-id="31645" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 8px; padding: 12px 16px; border: 2px solid #28a745; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer;">
+        <div class="text-center">
+          <div style="font-size: 32px; font-weight: 900; line-height: 1; margin-bottom: 4px;" class="text-success">
+            <span class="text-success" id="task-31645-score-info-score" style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">10</span>
+            <span class="text-muted" id="task-31645-score-info-points" style="font-size: 20px; font-weight: 600;">/10</span>
+            <span class="text-muted" style="font-size: 14px; font-weight: 500; margin-left: 4px;">
+              pts
+            </span>
+          </div>
+          <div style="margin-top: 6px;">
+            <span class="label label-success" id="task-31645-score-info-percentage" style="font-size: 13px; padding: 4px 10px; font-weight: bold; border-radius: 12px;">100.0%</span>
+          </div>
+          <div id="task-31645-correction-requests-container" style="margin-top: 8px; display: none;">
+            <span class="label label-success task-result-toggle" id="task-31645-correction-requests-label" data-task-id="31645" style="font-size: 11px; padding: 4px 8px; cursor: pointer; display: inline-block;">
+              <span class="glyphicon glyphicon-exclamation-sign"></span> <span id="task-31645-correction-requests-count">0</span> correction requests
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- My Answer block - just above buttons -->
+
+  <!-- Buttons block - separate block just under task description -->
+      <div class="task-buttons-block">
+        
+
+
+
+  <div class="run-correction-button-wrapper ">
+
+    
+        <button name="button" type="submit" class="btn btn-default qa-review-button" data-task-id="31645" data-toggle="modal" data-target="#task-qa-review-31645-modal">
+          <i aria-hidden="true" class="fa fa-commenting "></i> QA Review
+</button>      <div class="modal fade task_get_qa_review" id="task-qa-review-31645-modal" data-correction-id="1545843" data-task-id="31645">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                <h4 class="modal-title">0. High-Level Package Diagram</h4>
+            </div>
+            <div class="modal-body">
+                <div class="spinner gap">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+                <div class="review-container">
+                    <div class="review-corrector"></div>
+                    <div class="review-github well" style="display:none">
+                        <h5>Commit used:</h5>
+                        <ul>
+                            <li style="display:none"><strong>User:</strong> <code class="review-github-id"></code> <span class="review-github-name">---</span></li>
+                            <li style="display:none"><strong>URL:</strong> <a class="review-github-url" target="_blank">Click here</a></li>
+                            <li style="display:none"><strong>ID:</strong> <code class="review-github-commit_id">---</code></li>
+                            <li style="display:none"><strong>Author:</strong> <span class="review-github-committer_username">---</span></li>
+                            <li style="display:none"><strong>Subject:</strong> <em class="review-github-subject">---</em></li>
+                            <li style="display:none"><strong>Date:</strong> <span class="review-github-datetime">---</span></li>
+                        </ul>
+                    </div>
+                    <div class="review-percentage_down"></div>
+                    <ul class="review-checks list-group sm-gap"></ul>
+                    <div class="review-comment"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+  </div>
+
+<div style="display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+
+
+
+</div>
+
+      </div>
+
+  <div class="list-group">
+    <!-- Task URLs -->
+
+    <!-- Task Files -->
+
+
+
+    <!-- Self-paced manual review -->
+
+    <!-- Self validation checks -->
+
+    <!-- Inline review your work section for students -->
+  </div>
+
+  <!-- Panel footer - Controls -->
+  <div class="panel-footer task-result-footer" id="task-31645-result-footer" style="display: none;">
+      
+      
+        <div class="modal fade users-done-modal" id="task-31645-users-done-modal" data-task-id="31645" data-batch-id="1109">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+        <h4 class="modal-title">Students who are done with "0. High-Level Package Diagram"</h4>
+      </div>
+      <div class="modal-body">
+        <div class="list-group">
+        </div>
+        <div class="spinner" style="display: none;">
+          <div class="bounce1"></div>
+          <div class="bounce2"></div>
+          <div class="bounce3"></div>
+        </div>
+        <div class="error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </div>
+
+</div>
+
+      </div>
+      <div class="task-container" data-role="task31646" data-position="2" id="task-num-1" style="display: block;">
+        <div class="panel panel-default task-card " id="task-31646">
+  <span id="user_id" data-id="12286"></span>
+
+  <div class="panel-heading panel-heading-actions">
+    <h3 class="panel-title" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <span>1. Detailed Class Diagram for Business Logic Layer</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="btn btn-link task-help-icon" data-task-id="31646" data-batch-id="1109" data-toggle="modal" data-target="#task-31646-users-done-modal" data-placement="left" title="Help - Who has already finished the task" style="padding: 0; color: #666; text-decoration: none; font-size: inherit; vertical-align: baseline;">
+            <i class="fa fa-users" style="font-size: inherit;"></i>
+          </button>
+      </div>
+    </h3>
+  </div>
+
+  <div class="panel-body">
+    <span id="user_id" data-id="12286"></span>
+
+    <!-- Progress vs Score -->
+
+    <!-- Task Body -->
+    <div class="task-description-markdown" data-markdown="true" data-markdown-converted="true"><script type="application/json" class="task-markdown-data">"#### Objective\r\nDesign a detailed class diagram for the Business Logic layer of the HBnB application. This diagram will depict the entities within this layer, their attributes, methods, and the relationships between them. The primary goal is to provide a clear and detailed visual representation of the core business logic, focusing on the key entities: User, Place, Review, and Amenity.\r\n\r\n#### Description\r\nIn this task, you will create a class diagram that represents the internal structure of the Business Logic layer. This diagram will include entities, their attributes, methods, and relationships such as associations, inheritance, and dependencies.\r\n\r\n#### Steps to Complete the Task\r\n\r\n1. **Review the Business Logic Requirements**\r\n  - Understand the business rules and requirements for each entity in the Business Logic layer.\r\n  - Review how these entities interact with each other and the significance of their relationships.\r\n\r\n2. **Identify Key Attributes and Methods**\r\n  - For each entity, identify the key attributes and methods that define its behavior and state.\r\n  - Ensure that each entity includes a unique identifier (UUID4) and attributes for creation and update dates.\r\n\r\n3. **Design the Class Diagram**\r\n  - Begin by outlining the entities as classes, specifying their attributes and methods.\r\n  - Represent relationships between entities using appropriate UML notation (e.g., associations, generalizations, compositions).\r\n  - Include multiplicity where relevant.\r\n\r\n4. **Refine and Review**\r\n  - Review the diagram to ensure that it accurately represents the business logic and adheres to the project’s requirements.\r\n  - Refine the diagram as needed to improve clarity and completeness.\r\n\r\n#### Example of a generic class diagram using Mermaid.js:\r\n\r\n```mermaid\r\nclassDiagram\r\nclass ClassName {\r\n    +AttributeType attributeName\r\n    +MethodType methodName()\r\n}\r\nClassName1 --|\u003e ClassName2 : Inheritance\r\nClassName3 *-- ClassName : Composition\r\nClassName4 --\u003e ClassName : Association\r\n```\r\n\r\n### **Learning Resources**\r\n\r\n- [UML Class Diagram Tutorial](/rltoken/QeY8b_kDd8LvXn0UrUQf1w)\r\n- [How to Draw UML Class Diagrams](/rltoken/V9C_7aQidACV2TZv6W3aoQ)\r\n- [[Concept Page] OOP - SOLID Pronciples](https://intranet.hbtn.io/concepts/1216)\r\n- [SOLID Principles of Object-Oriented Design](/rltoken/iosNtHCMbjQLGQyu59HD0A)\r\n\r\n#### Deliverables\r\n\r\n- **Detailed Class Diagram:**\r\n  - A comprehensive class diagram showing the key entities, including their attributes, methods, and relationships.\r\n  - Proper use of UML notation to depict associations, generalizations, and compositions.\r\n\r\n- **Explanatory Notes:**\r\n  - A brief description of each entity, including its role in the system and key attributes and methods.\r\n  - Explanation of relationships between entities and how they contribute to the overall business logic.\r\n\r\n#### Recommendations\r\n\r\n- **Start with a Basic Outline:** Begin by defining the classes and their basic attributes. Once you have the core structure, add methods and refine the relationships between entities.\r\n- **Leverage Mermaid.js:** If you are comfortable with coding, consider using Mermaid.js for creating and maintaining your class diagram as part of your project documentation.\r\n- **Consider Relationships Carefully:** Pay close attention to how entities are related, especially when defining associations and compositions. Ensure that these relationships are accurately represented in your diagram.\r\n- **Iterate and Improve:** Don’t hesitate to revise your diagram as you refine your understanding of the system. Continuous improvement will lead to a more accurate and comprehensive representation."</script><div class="task-description-content" data-markdown-converted="true"><h4 id="objective">Objective</h4>
+<p>Design a detailed class diagram for the Business Logic layer of the HBnB application. This diagram will depict the entities within this layer, their attributes, methods, and the relationships between them. The primary goal is to provide a clear and detailed visual representation of the core business logic, focusing on the key entities: User, Place, Review, and Amenity.</p>
+<h4 id="description">Description</h4>
+<p>In this task, you will create a class diagram that represents the internal structure of the Business Logic layer. This diagram will include entities, their attributes, methods, and relationships such as associations, inheritance, and dependencies.</p>
+<h4 id="stepstocompletethetask">Steps to Complete the Task</h4>
+<ol>
+<li><strong>Review the Business Logic Requirements</strong></li>
+</ol>
+<ul>
+<li>Understand the business rules and requirements for each entity in the Business Logic layer.</li>
+<li>Review how these entities interact with each other and the significance of their relationships.</li>
+</ul>
+<ol>
+<li><strong>Identify Key Attributes and Methods</strong></li>
+</ol>
+<ul>
+<li>For each entity, identify the key attributes and methods that define its behavior and state.</li>
+<li>Ensure that each entity includes a unique identifier (UUID4) and attributes for creation and update dates.</li>
+</ul>
+<ol>
+<li><strong>Design the Class Diagram</strong></li>
+</ol>
+<ul>
+<li>Begin by outlining the entities as classes, specifying their attributes and methods.</li>
+<li>Represent relationships between entities using appropriate UML notation (e.g., associations, generalizations, compositions).</li>
+<li>Include multiplicity where relevant.</li>
+</ul>
+<ol>
+<li><strong>Refine and Review</strong></li>
+</ol>
+<ul>
+<li>Review the diagram to ensure that it accurately represents the business logic and adheres to the project’s requirements.</li>
+<li>Refine the diagram as needed to improve clarity and completeness.</li>
+</ul>
+<h4 id="exampleofagenericclassdiagramusingmermaidjs">Example of a generic class diagram using Mermaid.js:</h4>
+<pre><code class="mermaid language-mermaid">classDiagram
+class ClassName {
+    +AttributeType attributeName
+    +MethodType methodName()
+}
+ClassName1 --|&gt; ClassName2 : Inheritance
+ClassName3 *-- ClassName : Composition
+ClassName4 --&gt; ClassName : Association
+</code></pre>
+<h3 id="learningresources"><strong>Learning Resources</strong></h3>
+<ul>
+<li><a href="/rltoken/QeY8b_kDd8LvXn0UrUQf1w" target="_blank" rel="noopener noreferrer">UML Class Diagram Tutorial</a></li>
+<li><a href="/rltoken/V9C_7aQidACV2TZv6W3aoQ" target="_blank" rel="noopener noreferrer">How to Draw UML Class Diagrams</a></li>
+<li><a href="https://intranet.hbtn.io/concepts/1216" target="_blank" rel="noopener noreferrer">[Concept Page] OOP - SOLID Pronciples</a></li>
+<li><a href="/rltoken/iosNtHCMbjQLGQyu59HD0A" target="_blank" rel="noopener noreferrer">SOLID Principles of Object-Oriented Design</a></li>
+</ul>
+<h4 id="deliverables">Deliverables</h4>
+<ul>
+<li><p><strong>Detailed Class Diagram:</strong></p></li>
+<li><p>A comprehensive class diagram showing the key entities, including their attributes, methods, and relationships.</p></li>
+<li><p>Proper use of UML notation to depict associations, generalizations, and compositions.</p></li>
+<li><p><strong>Explanatory Notes:</strong></p></li>
+<li><p>A brief description of each entity, including its role in the system and key attributes and methods.</p></li>
+<li><p>Explanation of relationships between entities and how they contribute to the overall business logic.</p></li>
+</ul>
+<h4 id="recommendations">Recommendations</h4>
+<ul>
+<li><strong>Start with a Basic Outline:</strong> Begin by defining the classes and their basic attributes. Once you have the core structure, add methods and refine the relationships between entities.</li>
+<li><strong>Leverage Mermaid.js:</strong> If you are comfortable with coding, consider using Mermaid.js for creating and maintaining your class diagram as part of your project documentation.</li>
+<li><strong>Consider Relationships Carefully:</strong> Pay close attention to how entities are related, especially when defining associations and compositions. Ensure that these relationships are accurately represented in your diagram.</li>
+<li><strong>Iterate and Improve:</strong> Don’t hesitate to revise your diagram as you refine your understanding of the system. Continuous improvement will lead to a more accurate and comprehensive representation.</li>
+</ul></div></div>
+
+    <!-- Technical information (Repo) - inside task description -->
+      <div class="list-group-item">
+        <p><strong>Repo:</strong></p>
+        <ul>
+          <li>GitHub repository: <code>holbertonschool-hbnb</code></li>
+            <li>Directory: <code>part1</code></li>
+        </ul>
+      </div>
+  </div>
+
+  
+
+
+  <!-- Score container - full width at the end (only when task has online checks) -->
+    
+    <div class="task-score-block">
+      <h4 class="task-section-heading">Score of the task</h4>
+      <div id="task-31646-score-info-container" class="task-result-toggle task-score-in-description" data-task-id="31646" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 8px; padding: 12px 16px; border: 2px solid #28a745; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer;">
+        <div class="text-center">
+          <div style="font-size: 32px; font-weight: 900; line-height: 1; margin-bottom: 4px;" class="text-success">
+            <span class="text-success" id="task-31646-score-info-score" style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">8.5</span>
+            <span class="text-muted" id="task-31646-score-info-points" style="font-size: 20px; font-weight: 600;">/10</span>
+            <span class="text-muted" style="font-size: 14px; font-weight: 500; margin-left: 4px;">
+              pts
+            </span>
+          </div>
+          <div style="margin-top: 6px;">
+            <span class="label label-success" id="task-31646-score-info-percentage" style="font-size: 13px; padding: 4px 10px; font-weight: bold; border-radius: 12px;">85.0%</span>
+          </div>
+          <div id="task-31646-correction-requests-container" style="margin-top: 8px; display: none;">
+            <span class="label label-success task-result-toggle" id="task-31646-correction-requests-label" data-task-id="31646" style="font-size: 11px; padding: 4px 8px; cursor: pointer; display: inline-block;">
+              <span class="glyphicon glyphicon-exclamation-sign"></span> <span id="task-31646-correction-requests-count">0</span> correction requests
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- My Answer block - just above buttons -->
+
+  <!-- Buttons block - separate block just under task description -->
+      <div class="task-buttons-block">
+        
+
+
+
+  <div class="run-correction-button-wrapper ">
+
+    
+        <button name="button" type="submit" class="btn btn-default qa-review-button" data-task-id="31646" data-toggle="modal" data-target="#task-qa-review-31646-modal">
+          <i aria-hidden="true" class="fa fa-commenting "></i> QA Review
+</button>      <div class="modal fade task_get_qa_review" id="task-qa-review-31646-modal" data-correction-id="1545843" data-task-id="31646">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                <h4 class="modal-title">1. Detailed Class Diagram for Business Logic Layer</h4>
+            </div>
+            <div class="modal-body">
+                <div class="spinner gap">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+                <div class="review-container">
+                    <div class="review-corrector"></div>
+                    <div class="review-github well" style="display:none">
+                        <h5>Commit used:</h5>
+                        <ul>
+                            <li style="display:none"><strong>User:</strong> <code class="review-github-id"></code> <span class="review-github-name">---</span></li>
+                            <li style="display:none"><strong>URL:</strong> <a class="review-github-url" target="_blank">Click here</a></li>
+                            <li style="display:none"><strong>ID:</strong> <code class="review-github-commit_id">---</code></li>
+                            <li style="display:none"><strong>Author:</strong> <span class="review-github-committer_username">---</span></li>
+                            <li style="display:none"><strong>Subject:</strong> <em class="review-github-subject">---</em></li>
+                            <li style="display:none"><strong>Date:</strong> <span class="review-github-datetime">---</span></li>
+                        </ul>
+                    </div>
+                    <div class="review-percentage_down"></div>
+                    <ul class="review-checks list-group sm-gap"></ul>
+                    <div class="review-comment"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+  </div>
+
+<div style="display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+
+
+
+</div>
+
+      </div>
+
+  <div class="list-group">
+    <!-- Task URLs -->
+
+    <!-- Task Files -->
+
+
+
+    <!-- Self-paced manual review -->
+
+    <!-- Self validation checks -->
+
+    <!-- Inline review your work section for students -->
+  </div>
+
+  <!-- Panel footer - Controls -->
+  <div class="panel-footer task-result-footer" id="task-31646-result-footer" style="display: none;">
+      
+      
+        <div class="modal fade users-done-modal" id="task-31646-users-done-modal" data-task-id="31646" data-batch-id="1109">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+        <h4 class="modal-title">Students who are done with "1. Detailed Class Diagram for Business Logic Layer"</h4>
+      </div>
+      <div class="modal-body">
+        <div class="list-group">
+        </div>
+        <div class="spinner" style="display: none;">
+          <div class="bounce1"></div>
+          <div class="bounce2"></div>
+          <div class="bounce3"></div>
+        </div>
+        <div class="error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </div>
+
+</div>
+
+      </div>
+      <div class="task-container" data-role="task31647" data-position="3" id="task-num-2" style="display: none;">
+        <div class="panel panel-default task-card " id="task-31647">
+  <span id="user_id" data-id="12286"></span>
+
+  <div class="panel-heading panel-heading-actions">
+    <h3 class="panel-title" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <span>2. Sequence Diagrams for API Calls</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="btn btn-link task-help-icon" data-task-id="31647" data-batch-id="1109" data-toggle="modal" data-target="#task-31647-users-done-modal" data-placement="left" title="Help - Who has already finished the task" style="padding: 0; color: #666; text-decoration: none; font-size: inherit; vertical-align: baseline;">
+            <i class="fa fa-users" style="font-size: inherit;"></i>
+          </button>
+      </div>
+    </h3>
+  </div>
+
+  <div class="panel-body">
+    <span id="user_id" data-id="12286"></span>
+
+    <!-- Progress vs Score -->
+
+    <!-- Task Body -->
+    <div class="task-description-markdown" data-markdown="true" data-markdown-converted="true"><script type="application/json" class="task-markdown-data">"#### Objective\r\nDevelop sequence diagrams for at least four different API calls to illustrate the interaction between the layers (Presentation, Business Logic, Persistence) and the flow of information within the HBnB application. The sequence diagrams will help visualize how different components of the system interact to fulfill specific use cases, showing the step-by-step process of handling API requests.\r\n\r\n#### Description\r\nIn this task, you will create sequence diagrams that represent the flow of interactions across the different layers of the application for specific API calls. These diagrams will show how the Presentation Layer (Services, API), Business Logic Layer (Models), and Persistence Layer (Database) communicate with each other to handle user requests.\r\n\r\nYou will create sequence diagrams for the following API calls:\r\n\r\n1. **User Registration:** A user signs up for a new account.\r\n2. **Place Creation:** A user creates a new place listing.\r\n3. **Review Submission:** A user submits a review for a place.\r\n4. **Fetching a List of Places:** A user requests a list of places based on certain criteria.\r\n\r\n#### Steps to Complete the Task\r\n\r\n1. **Understand the Use Cases**\r\n  - Review the requirements and business logic for each of the selected API calls.\r\n  - Understand the sequence of operations needed to fulfill each API call, from the moment a request is received by the API to the point where a response is returned to the client.\r\n\r\n2. **Identify Key Components Involved**\r\n  - Determine which components of the system (within each layer) are involved in handling each API call.\r\n  - Identify the order of operations, including method calls and data exchanges between components.\r\n\r\n3. **Design the Sequence Diagrams**\r\n  - Begin by drafting the sequence of interactions for each API call.\r\n  - For each diagram, start with the API call from the Presentation Layer, followed by interactions with the Business Logic Layer, and ending with operations in the Persistence Layer.\r\n  - Clearly show the flow of messages, including method invocations, data retrieval, and processing steps.\r\n\r\n4. **Refine and Review**\r\n  - Review your diagrams to ensure they accurately reflect the flow of information and operations required to fulfill each API call.\r\n  - Refine the diagrams for clarity and completeness, ensuring all relevant interactions are captured.\r\n\r\n#### Example of a generic sequence diagram using Mermaid.js:\r\n\r\n```mermaid\r\nsequenceDiagram\r\nparticipant User\r\nparticipant API\r\nparticipant BusinessLogic\r\nparticipant Database\r\n\r\nUser-\u003e\u003eAPI: API Call (e.g., Register User)\r\nAPI-\u003e\u003eBusinessLogic: Validate and Process Request\r\nBusinessLogic-\u003e\u003eDatabase: Save Data\r\nDatabase--\u003e\u003eBusinessLogic: Confirm Save\r\nBusinessLogic--\u003e\u003eAPI: Return Response\r\nAPI--\u003e\u003eUser: Return Success/Failure\r\n```\r\n\r\n### **Learning Resources**\r\n\r\n- [UML Sequence Diagram Tutorial](/rltoken/JLXWY9rghHDqvehB0bmw8g)\r\n- [Understanding Sequence Diagrams](/rltoken/fGZTiA0jmClwNuP9RIYDcA)\r\n- [RESTful API Design Guide](/rltoken/wTzEdyHuxhh74FPpDhH-Vw)\r\n\r\n#### Deliverables\r\n\r\n- **Sequence Diagrams:**\r\n  - Four sequence diagrams, each depicting the interaction flow for a specific API call (User Registration, Place Creation, Review Submission, Fetching a List of Places).\r\n  - Diagrams should clearly illustrate the communication between layers and the sequence of operations required to process each request.\r\n\r\n- **Explanatory Notes:**\r\n  - A brief description of each API call, outlining the key steps involved and the purpose of the sequence diagram.\r\n  - Explanation of the flow of interactions, highlighting how each layer contributes to fulfilling the API request.\r\n\r\n#### Recommendations\r\n\r\n- **Focus on Clarity:** Ensure that your diagrams are easy to read and understand. Use consistent naming conventions for components and clearly indicate the flow of messages.\r\n- **Use Mermaid.js for Code-Based Diagrams:** If you prefer working with code, Mermaid.js offers a straightforward way to create and maintain sequence diagrams as part of your documentation.\r\n- **Double-Check the Flow:** Make sure the sequence of operations in your diagrams accurately reflects the intended behavior of the system. Each step should logically follow the previous one.\r\n- **Iterate as Needed:** Don't hesitate to revise your diagrams as you refine your understanding of the system's interactions. The goal is to create accurate and informative representations of the API calls."</script><div class="task-description-content" data-markdown-converted="true"><h4 id="objective">Objective</h4>
+<p>Develop sequence diagrams for at least four different API calls to illustrate the interaction between the layers (Presentation, Business Logic, Persistence) and the flow of information within the HBnB application. The sequence diagrams will help visualize how different components of the system interact to fulfill specific use cases, showing the step-by-step process of handling API requests.</p>
+<h4 id="description">Description</h4>
+<p>In this task, you will create sequence diagrams that represent the flow of interactions across the different layers of the application for specific API calls. These diagrams will show how the Presentation Layer (Services, API), Business Logic Layer (Models), and Persistence Layer (Database) communicate with each other to handle user requests.</p>
+<p>You will create sequence diagrams for the following API calls:</p>
+<ol>
+<li><strong>User Registration:</strong> A user signs up for a new account.</li>
+<li><strong>Place Creation:</strong> A user creates a new place listing.</li>
+<li><strong>Review Submission:</strong> A user submits a review for a place.</li>
+<li><strong>Fetching a List of Places:</strong> A user requests a list of places based on certain criteria.</li>
+</ol>
+<h4 id="stepstocompletethetask">Steps to Complete the Task</h4>
+<ol>
+<li><strong>Understand the Use Cases</strong></li>
+</ol>
+<ul>
+<li>Review the requirements and business logic for each of the selected API calls.</li>
+<li>Understand the sequence of operations needed to fulfill each API call, from the moment a request is received by the API to the point where a response is returned to the client.</li>
+</ul>
+<ol>
+<li><strong>Identify Key Components Involved</strong></li>
+</ol>
+<ul>
+<li>Determine which components of the system (within each layer) are involved in handling each API call.</li>
+<li>Identify the order of operations, including method calls and data exchanges between components.</li>
+</ul>
+<ol>
+<li><strong>Design the Sequence Diagrams</strong></li>
+</ol>
+<ul>
+<li>Begin by drafting the sequence of interactions for each API call.</li>
+<li>For each diagram, start with the API call from the Presentation Layer, followed by interactions with the Business Logic Layer, and ending with operations in the Persistence Layer.</li>
+<li>Clearly show the flow of messages, including method invocations, data retrieval, and processing steps.</li>
+</ul>
+<ol>
+<li><strong>Refine and Review</strong></li>
+</ol>
+<ul>
+<li>Review your diagrams to ensure they accurately reflect the flow of information and operations required to fulfill each API call.</li>
+<li>Refine the diagrams for clarity and completeness, ensuring all relevant interactions are captured.</li>
+</ul>
+<h4 id="exampleofagenericsequencediagramusingmermaidjs">Example of a generic sequence diagram using Mermaid.js:</h4>
+<pre><code class="mermaid language-mermaid">sequenceDiagram
+participant User
+participant API
+participant BusinessLogic
+participant Database
+
+User-&gt;&gt;API: API Call (e.g., Register User)
+API-&gt;&gt;BusinessLogic: Validate and Process Request
+BusinessLogic-&gt;&gt;Database: Save Data
+Database--&gt;&gt;BusinessLogic: Confirm Save
+BusinessLogic--&gt;&gt;API: Return Response
+API--&gt;&gt;User: Return Success/Failure
+</code></pre>
+<h3 id="learningresources"><strong>Learning Resources</strong></h3>
+<ul>
+<li><a href="/rltoken/JLXWY9rghHDqvehB0bmw8g" target="_blank" rel="noopener noreferrer">UML Sequence Diagram Tutorial</a></li>
+<li><a href="/rltoken/fGZTiA0jmClwNuP9RIYDcA" target="_blank" rel="noopener noreferrer">Understanding Sequence Diagrams</a></li>
+<li><a href="/rltoken/wTzEdyHuxhh74FPpDhH-Vw" target="_blank" rel="noopener noreferrer">RESTful API Design Guide</a></li>
+</ul>
+<h4 id="deliverables">Deliverables</h4>
+<ul>
+<li><p><strong>Sequence Diagrams:</strong></p></li>
+<li><p>Four sequence diagrams, each depicting the interaction flow for a specific API call (User Registration, Place Creation, Review Submission, Fetching a List of Places).</p></li>
+<li><p>Diagrams should clearly illustrate the communication between layers and the sequence of operations required to process each request.</p></li>
+<li><p><strong>Explanatory Notes:</strong></p></li>
+<li><p>A brief description of each API call, outlining the key steps involved and the purpose of the sequence diagram.</p></li>
+<li><p>Explanation of the flow of interactions, highlighting how each layer contributes to fulfilling the API request.</p></li>
+</ul>
+<h4 id="recommendations">Recommendations</h4>
+<ul>
+<li><strong>Focus on Clarity:</strong> Ensure that your diagrams are easy to read and understand. Use consistent naming conventions for components and clearly indicate the flow of messages.</li>
+<li><strong>Use Mermaid.js for Code-Based Diagrams:</strong> If you prefer working with code, Mermaid.js offers a straightforward way to create and maintain sequence diagrams as part of your documentation.</li>
+<li><strong>Double-Check the Flow:</strong> Make sure the sequence of operations in your diagrams accurately reflects the intended behavior of the system. Each step should logically follow the previous one.</li>
+<li><strong>Iterate as Needed:</strong> Don't hesitate to revise your diagrams as you refine your understanding of the system's interactions. The goal is to create accurate and informative representations of the API calls.</li>
+</ul></div></div>
+
+    <!-- Technical information (Repo) - inside task description -->
+      <div class="list-group-item">
+        <p><strong>Repo:</strong></p>
+        <ul>
+          <li>GitHub repository: <code>holbertonschool-hbnb</code></li>
+            <li>Directory: <code>part1</code></li>
+        </ul>
+      </div>
+  </div>
+
+  
+
+
+  <!-- Score container - full width at the end (only when task has online checks) -->
+    
+    <div class="task-score-block">
+      <h4 class="task-section-heading">Score of the task</h4>
+      <div id="task-31647-score-info-container" class="task-result-toggle task-score-in-description" data-task-id="31647" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 8px; padding: 12px 16px; border: 2px solid #28a745; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer;">
+        <div class="text-center">
+          <div style="font-size: 32px; font-weight: 900; line-height: 1; margin-bottom: 4px;" class="text-success">
+            <span class="text-success" id="task-31647-score-info-score" style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">10</span>
+            <span class="text-muted" id="task-31647-score-info-points" style="font-size: 20px; font-weight: 600;">/10</span>
+            <span class="text-muted" style="font-size: 14px; font-weight: 500; margin-left: 4px;">
+              pts
+            </span>
+          </div>
+          <div style="margin-top: 6px;">
+            <span class="label label-success" id="task-31647-score-info-percentage" style="font-size: 13px; padding: 4px 10px; font-weight: bold; border-radius: 12px;">100.0%</span>
+          </div>
+          <div id="task-31647-correction-requests-container" style="margin-top: 8px; display: none;">
+            <span class="label label-success task-result-toggle" id="task-31647-correction-requests-label" data-task-id="31647" style="font-size: 11px; padding: 4px 8px; cursor: pointer; display: inline-block;">
+              <span class="glyphicon glyphicon-exclamation-sign"></span> <span id="task-31647-correction-requests-count">0</span> correction requests
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- My Answer block - just above buttons -->
+
+  <!-- Buttons block - separate block just under task description -->
+      <div class="task-buttons-block">
+        
+
+
+
+  <div class="run-correction-button-wrapper ">
+
+    
+        <button name="button" type="submit" class="btn btn-default qa-review-button" data-task-id="31647" data-toggle="modal" data-target="#task-qa-review-31647-modal">
+          <i aria-hidden="true" class="fa fa-commenting "></i> QA Review
+</button>      <div class="modal fade task_get_qa_review" id="task-qa-review-31647-modal" data-correction-id="1545843" data-task-id="31647">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                <h4 class="modal-title">2. Sequence Diagrams for API Calls</h4>
+            </div>
+            <div class="modal-body">
+                <div class="spinner gap">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+                <div class="review-container">
+                    <div class="review-corrector"></div>
+                    <div class="review-github well" style="display:none">
+                        <h5>Commit used:</h5>
+                        <ul>
+                            <li style="display:none"><strong>User:</strong> <code class="review-github-id"></code> <span class="review-github-name">---</span></li>
+                            <li style="display:none"><strong>URL:</strong> <a class="review-github-url" target="_blank">Click here</a></li>
+                            <li style="display:none"><strong>ID:</strong> <code class="review-github-commit_id">---</code></li>
+                            <li style="display:none"><strong>Author:</strong> <span class="review-github-committer_username">---</span></li>
+                            <li style="display:none"><strong>Subject:</strong> <em class="review-github-subject">---</em></li>
+                            <li style="display:none"><strong>Date:</strong> <span class="review-github-datetime">---</span></li>
+                        </ul>
+                    </div>
+                    <div class="review-percentage_down"></div>
+                    <ul class="review-checks list-group sm-gap"></ul>
+                    <div class="review-comment"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+  </div>
+
+<div style="display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+
+
+
+</div>
+
+      </div>
+
+  <div class="list-group">
+    <!-- Task URLs -->
+
+    <!-- Task Files -->
+
+
+
+    <!-- Self-paced manual review -->
+
+    <!-- Self validation checks -->
+
+    <!-- Inline review your work section for students -->
+  </div>
+
+  <!-- Panel footer - Controls -->
+  <div class="panel-footer task-result-footer" id="task-31647-result-footer" style="display: none;">
+      
+      
+        <div class="modal fade users-done-modal" id="task-31647-users-done-modal" data-task-id="31647" data-batch-id="1109">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+        <h4 class="modal-title">Students who are done with "2. Sequence Diagrams for API Calls"</h4>
+      </div>
+      <div class="modal-body">
+        <div class="list-group">
+        </div>
+        <div class="spinner" style="display: none;">
+          <div class="bounce1"></div>
+          <div class="bounce2"></div>
+          <div class="bounce3"></div>
+        </div>
+        <div class="error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </div>
+
+</div>
+
+      </div>
+      <div class="task-container" data-role="task31648" data-position="4" id="task-num-3" style="display: none;">
+        <div class="panel panel-default task-card " id="task-31648">
+  <span id="user_id" data-id="12286"></span>
+
+  <div class="panel-heading panel-heading-actions">
+    <h3 class="panel-title" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <span>3. Documentation Compilation</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="btn btn-link task-help-icon" data-task-id="31648" data-batch-id="1109" data-toggle="modal" data-target="#task-31648-users-done-modal" data-placement="left" title="Help - Who has already finished the task" style="padding: 0; color: #666; text-decoration: none; font-size: inherit; vertical-align: baseline;">
+            <i class="fa fa-users" style="font-size: inherit;"></i>
+          </button>
+      </div>
+    </h3>
+  </div>
+
+  <div class="panel-body">
+    <span id="user_id" data-id="12286"></span>
+
+    <!-- Progress vs Score -->
+
+    <!-- Task Body -->
+    <div class="task-description-markdown" data-markdown="true" data-markdown-converted="true"><script type="application/json" class="task-markdown-data">"#### Objective\r\nCompile all the diagrams and explanatory notes created in the previous tasks into a comprehensive technical document. This document will serve as a detailed blueprint for the HBnB project, guiding the implementation phases and providing a clear reference for the system’s architecture and design.\r\n\r\n#### Description\r\nIn this task, you will bring together the high-level package diagram, detailed class diagram for the Business Logic layer, and sequence diagrams for API calls into a single, well-organized document. The goal is to create a cohesive and comprehensive technical document that not only includes the diagrams but also provides explanatory notes that clarify design decisions, describe interactions, and outline the overall architecture of the application.\r\n\r\nThe final document should be clear, professional, and structured in a way that makes it easy to follow and understand. It will be used as a reference throughout the project, so accuracy and completeness are critical.\r\n\r\n#### Steps to Complete the Task\r\n\r\n1. **Organize Your Work**\r\n  - Gather all diagrams created in the previous tasks: \r\n    - High-Level Package Diagram (Task 1)\r\n    - Detailed Class Diagram for the Business Logic Layer (Task 2)\r\n    - Sequence Diagrams for API Calls (Task 3)\r\n  - Ensure that each diagram is finalized and reviewed for accuracy and clarity.\r\n\r\n2. **Create an Introduction**\r\n  - Write a brief introduction for the document that explains its purpose and scope. \r\n  - Provide an overview of the HBnB project and the role of this technical document in guiding the implementation process.\r\n\r\n3. **Structure the Document**\r\n  - **Introduction:** Briefly describe the project, the purpose of the document, and what it contains.\r\n  - **High-Level Architecture:** Include the high-level package diagram and explain the layered architecture and facade pattern used.\r\n  - **Business Logic Layer:** Present the detailed class diagram, explaining the entities, their relationships, and how they fit into the business logic of the application.\r\n  - **API Interaction Flow:** Include the sequence diagrams for the selected API calls, providing explanations of the interactions and data flow between components.\r\n\r\n4. **Add Explanatory Notes**\r\n  - For each diagram, include explanatory notes that describe:\r\n    - The purpose of the diagram.\r\n    - Key components or classes involved.\r\n    - Design decisions and their rationale.\r\n    - How the diagram fits into the overall architecture and design of the application.\r\n\r\n5. **Review and Edit**\r\n  - Review the entire document to ensure it is clear, logical, and free of errors.\r\n  - Edit the document for clarity, conciseness, and professionalism. Ensure consistent formatting and style throughout.\r\n  - Make sure that all diagrams are accurately represented and that their accompanying explanations are clear and informative.\r\n\r\n6. **Finalize the Document**\r\n  - Save the document in a standard format (e.g., PDF or Word document) for easy sharing and reference.\r\n  - Double-check that all components of the technical documentation are included and correctly formatted.\r\n\r\n#### **Learning Resources**\r\n\r\n- [Microsoft Writing Style Guide](/rltoken/9sAyWkM3-MQGta2kyH-k5Q)\r\n- [Google Developer Documentation Style Guide](/rltoken/LjS7MOmyU-K0WRA3O5eJdA)\r\n- [Formatting Documents](/rltoken/BCmDSCGkenCERKmyZJE4dw)\r\n\r\n#### Deliverables\r\n\r\n**Comprehensive Technical Document:**\r\n- A well-organized document that includes:\r\n  - **Introduction:** Overview of the project and the purpose of the document.\r\n  - **High-Level Architecture:** High-Level Package Diagram with explanations.\r\n  - **Business Logic Layer:** Detailed Class Diagram with explanations.\r\n  - **API Interaction Flow:** Sequence Diagrams for API calls with explanations.\r\n- The document should be clear, professional, and easy to follow, serving as a reference for the implementation phases.\r\n\r\n#### Recommendations\r\n\r\n- **Focus on Clarity:** Ensure that both the diagrams and the accompanying text are easy to understand. Avoid overly technical jargon unless necessary, and explain all key terms and concepts.\r\n- **Consistency is Key:** Maintain consistent formatting, terminology, and style throughout the document. This includes consistent naming conventions for classes, methods, and components.\r\n- **Seek Feedback:** If possible, have peers or tutors review your document before finalizing it. Fresh eyes can help catch any errors or unclear sections you might have missed.\r\n- **Proofread Carefully:** Errors in a technical document can lead to misunderstandings during implementation, so take the time to thoroughly proofread your work."</script><div class="task-description-content" data-markdown-converted="true"><h4 id="objective">Objective</h4>
+<p>Compile all the diagrams and explanatory notes created in the previous tasks into a comprehensive technical document. This document will serve as a detailed blueprint for the HBnB project, guiding the implementation phases and providing a clear reference for the system’s architecture and design.</p>
+<h4 id="description">Description</h4>
+<p>In this task, you will bring together the high-level package diagram, detailed class diagram for the Business Logic layer, and sequence diagrams for API calls into a single, well-organized document. The goal is to create a cohesive and comprehensive technical document that not only includes the diagrams but also provides explanatory notes that clarify design decisions, describe interactions, and outline the overall architecture of the application.</p>
+<p>The final document should be clear, professional, and structured in a way that makes it easy to follow and understand. It will be used as a reference throughout the project, so accuracy and completeness are critical.</p>
+<h4 id="stepstocompletethetask">Steps to Complete the Task</h4>
+<ol>
+<li><strong>Organize Your Work</strong></li>
+</ol>
+<ul>
+<li>Gather all diagrams created in the previous tasks: <ul>
+<li>High-Level Package Diagram (Task 1)</li>
+<li>Detailed Class Diagram for the Business Logic Layer (Task 2)</li>
+<li>Sequence Diagrams for API Calls (Task 3)</li></ul></li>
+<li>Ensure that each diagram is finalized and reviewed for accuracy and clarity.</li>
+</ul>
+<ol>
+<li><strong>Create an Introduction</strong></li>
+</ol>
+<ul>
+<li>Write a brief introduction for the document that explains its purpose and scope. </li>
+<li>Provide an overview of the HBnB project and the role of this technical document in guiding the implementation process.</li>
+</ul>
+<ol>
+<li><strong>Structure the Document</strong></li>
+</ol>
+<ul>
+<li><strong>Introduction:</strong> Briefly describe the project, the purpose of the document, and what it contains.</li>
+<li><strong>High-Level Architecture:</strong> Include the high-level package diagram and explain the layered architecture and facade pattern used.</li>
+<li><strong>Business Logic Layer:</strong> Present the detailed class diagram, explaining the entities, their relationships, and how they fit into the business logic of the application.</li>
+<li><strong>API Interaction Flow:</strong> Include the sequence diagrams for the selected API calls, providing explanations of the interactions and data flow between components.</li>
+</ul>
+<ol>
+<li><strong>Add Explanatory Notes</strong></li>
+</ol>
+<ul>
+<li>For each diagram, include explanatory notes that describe:<ul>
+<li>The purpose of the diagram.</li>
+<li>Key components or classes involved.</li>
+<li>Design decisions and their rationale.</li>
+<li>How the diagram fits into the overall architecture and design of the application.</li></ul></li>
+</ul>
+<ol>
+<li><strong>Review and Edit</strong></li>
+</ol>
+<ul>
+<li>Review the entire document to ensure it is clear, logical, and free of errors.</li>
+<li>Edit the document for clarity, conciseness, and professionalism. Ensure consistent formatting and style throughout.</li>
+<li>Make sure that all diagrams are accurately represented and that their accompanying explanations are clear and informative.</li>
+</ul>
+<ol>
+<li><strong>Finalize the Document</strong></li>
+</ol>
+<ul>
+<li>Save the document in a standard format (e.g., PDF or Word document) for easy sharing and reference.</li>
+<li>Double-check that all components of the technical documentation are included and correctly formatted.</li>
+</ul>
+<h4 id="learningresources"><strong>Learning Resources</strong></h4>
+<ul>
+<li><a href="/rltoken/9sAyWkM3-MQGta2kyH-k5Q" target="_blank" rel="noopener noreferrer">Microsoft Writing Style Guide</a></li>
+<li><a href="/rltoken/LjS7MOmyU-K0WRA3O5eJdA" target="_blank" rel="noopener noreferrer">Google Developer Documentation Style Guide</a></li>
+<li><a href="/rltoken/BCmDSCGkenCERKmyZJE4dw" target="_blank" rel="noopener noreferrer">Formatting Documents</a></li>
+</ul>
+<h4 id="deliverables">Deliverables</h4>
+<p><strong>Comprehensive Technical Document:</strong></p>
+<ul>
+<li>A well-organized document that includes:</li>
+<li><strong>Introduction:</strong> Overview of the project and the purpose of the document.</li>
+<li><strong>High-Level Architecture:</strong> High-Level Package Diagram with explanations.</li>
+<li><strong>Business Logic Layer:</strong> Detailed Class Diagram with explanations.</li>
+<li><strong>API Interaction Flow:</strong> Sequence Diagrams for API calls with explanations.</li>
+<li>The document should be clear, professional, and easy to follow, serving as a reference for the implementation phases.</li>
+</ul>
+<h4 id="recommendations">Recommendations</h4>
+<ul>
+<li><strong>Focus on Clarity:</strong> Ensure that both the diagrams and the accompanying text are easy to understand. Avoid overly technical jargon unless necessary, and explain all key terms and concepts.</li>
+<li><strong>Consistency is Key:</strong> Maintain consistent formatting, terminology, and style throughout the document. This includes consistent naming conventions for classes, methods, and components.</li>
+<li><strong>Seek Feedback:</strong> If possible, have peers or tutors review your document before finalizing it. Fresh eyes can help catch any errors or unclear sections you might have missed.</li>
+<li><strong>Proofread Carefully:</strong> Errors in a technical document can lead to misunderstandings during implementation, so take the time to thoroughly proofread your work.</li>
+</ul></div></div>
+
+    <!-- Technical information (Repo) - inside task description -->
+      <div class="list-group-item">
+        <p><strong>Repo:</strong></p>
+        <ul>
+          <li>GitHub repository: <code>holbertonschool-hbnb</code></li>
+            <li>Directory: <code>part1</code></li>
+        </ul>
+      </div>
+  </div>
+
+  
+
+
+  <!-- Score container - full width at the end (only when task has online checks) -->
+    
+    <div class="task-score-block">
+      <h4 class="task-section-heading">Score of the task</h4>
+      <div id="task-31648-score-info-container" class="task-result-toggle task-score-in-description" data-task-id="31648" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 8px; padding: 12px 16px; border: 2px solid #28a745; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer;">
+        <div class="text-center">
+          <div style="font-size: 32px; font-weight: 900; line-height: 1; margin-bottom: 4px;" class="text-success">
+            <span class="text-success" id="task-31648-score-info-score" style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">10</span>
+            <span class="text-muted" id="task-31648-score-info-points" style="font-size: 20px; font-weight: 600;">/10</span>
+            <span class="text-muted" style="font-size: 14px; font-weight: 500; margin-left: 4px;">
+              pts
+            </span>
+          </div>
+          <div style="margin-top: 6px;">
+            <span class="label label-success" id="task-31648-score-info-percentage" style="font-size: 13px; padding: 4px 10px; font-weight: bold; border-radius: 12px;">100.0%</span>
+          </div>
+          <div id="task-31648-correction-requests-container" style="margin-top: 8px; display: none;">
+            <span class="label label-success task-result-toggle" id="task-31648-correction-requests-label" data-task-id="31648" style="font-size: 11px; padding: 4px 8px; cursor: pointer; display: inline-block;">
+              <span class="glyphicon glyphicon-exclamation-sign"></span> <span id="task-31648-correction-requests-count">0</span> correction requests
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- My Answer block - just above buttons -->
+
+  <!-- Buttons block - separate block just under task description -->
+      <div class="task-buttons-block">
+        
+
+
+
+  <div class="run-correction-button-wrapper ">
+
+    
+        <button name="button" type="submit" class="btn btn-default qa-review-button" data-task-id="31648" data-toggle="modal" data-target="#task-qa-review-31648-modal">
+          <i aria-hidden="true" class="fa fa-commenting "></i> QA Review
+</button>      <div class="modal fade task_get_qa_review" id="task-qa-review-31648-modal" data-correction-id="1545843" data-task-id="31648">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                <h4 class="modal-title">3. Documentation Compilation</h4>
+            </div>
+            <div class="modal-body">
+                <div class="spinner gap">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+                <div class="review-container">
+                    <div class="review-corrector"></div>
+                    <div class="review-github well" style="display:none">
+                        <h5>Commit used:</h5>
+                        <ul>
+                            <li style="display:none"><strong>User:</strong> <code class="review-github-id"></code> <span class="review-github-name">---</span></li>
+                            <li style="display:none"><strong>URL:</strong> <a class="review-github-url" target="_blank">Click here</a></li>
+                            <li style="display:none"><strong>ID:</strong> <code class="review-github-commit_id">---</code></li>
+                            <li style="display:none"><strong>Author:</strong> <span class="review-github-committer_username">---</span></li>
+                            <li style="display:none"><strong>Subject:</strong> <em class="review-github-subject">---</em></li>
+                            <li style="display:none"><strong>Date:</strong> <span class="review-github-datetime">---</span></li>
+                        </ul>
+                    </div>
+                    <div class="review-percentage_down"></div>
+                    <ul class="review-checks list-group sm-gap"></ul>
+                    <div class="review-comment"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+  </div>
+
+<div style="display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+
+
+
+</div>
+
+      </div>
+
+  <div class="list-group">
+    <!-- Task URLs -->
+      <div class="list-group-item">
+        <div class="blog_post_div">
+          <h4>Add URLs here:</h4>
+
+          <div class="input-group">
+            <input id="input_31648" type="text" value="" class="form-control">
+            <span class="input-group-btn">
+              <button data-task-requesting="0" data-user-id="12286" data-task-id="31648" type="button" class="add_task_url btn btn-primary">
+                Save
+              </button>
+            </span>
+          </div>
+
+          <div class="task_url_error_msg" data-task-id="31648"></div>
+
+          <ol class="list_31648 sm-gap">
+          </ol>
+
+        </div>
+      </div>
+
+    <!-- Task Files -->
+
+
+
+    <!-- Self-paced manual review -->
+
+    <!-- Self validation checks -->
+
+    <!-- Inline review your work section for students -->
+  </div>
+
+  <!-- Panel footer - Controls -->
+  <div class="panel-footer task-result-footer" id="task-31648-result-footer" style="display: none;">
+      
+      
+        <div class="modal fade users-done-modal" id="task-31648-users-done-modal" data-task-id="31648" data-batch-id="1109">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+        <h4 class="modal-title">Students who are done with "3. Documentation Compilation"</h4>
+      </div>
+      <div class="modal-body">
+        <div class="list-group">
+        </div>
+        <div class="spinner" style="display: none;">
+          <div class="bounce1"></div>
+          <div class="bounce2"></div>
+          <div class="bounce3"></div>
+        </div>
+        <div class="error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </div>
+
+</div>
+
+      </div>
+
+    <!-- Task List Header with Progress Indicator -->
+    <div class="panel panel-default" style="margin-top: 20px; margin-bottom: 20px; background-color: #f5f5f5; border-radius: 8px;">
+      <div class="panel-body" style="padding: 20px;">
+        <div class="d-flex align-items-center justify-content-center mb-3">
+          <div style="margin-right: 10px;">
+            <svg class="tasks-list-header-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Hamburger menu lines -->
+              <path d="M3 6h18M3 12h18M3 18h18" stroke="#dc3545" stroke-width="2" stroke-linecap="round"></path>
+              <!-- Checkmarks on top two lines -->
+              <path d="M6 6L8 8L10 6" stroke="#dc3545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+              <path d="M6 12L8 14L10 12" stroke="#dc3545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+              <!-- Dot on bottom line -->
+              <circle cx="8" cy="18" r="2" fill="#dc3545"></circle>
+            </svg>
+          </div>
+          <h3 class="panel-title" style="margin: 0; font-weight: bold; color: #333;">
+            Tasks list
+          </h3>
+        </div>
+        
+        <!-- Progress Indicator -->
+        <div id="task-progress-indicator-wrapper" style="margin: 20px 0; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; width: 100%;">
+          <style>
+            #task-progress-indicator-wrapper::-webkit-scrollbar {
+              display: none;
+            }
+            #task-progress-indicator {
+              width: 100%;
+            }
+          </style>
+          <div id="task-progress-indicator" class="d-flex align-items-center justify-content-center" style="min-width: max-content; padding: 10px 0; width: 100%;">
+              
+              <!-- Task Circle -->
+              <div class="task-progress-item d-flex align-items-center" data-task-index="0">
+                <div class="task-progress-circle" data-task-index="0" style="
+                       width: 40px;
+                       height: 40px;
+                       border-radius: 50%;
+                       border: 2px solid #d3d3d3;
+                       background-color: #f0f0f0;
+                       display: flex;
+                       align-items: center;
+                       justify-content: center;
+                       font-weight: bold;
+                       color: #666;
+                       font-size: 16px;
+                       cursor: pointer;
+                       flex-shrink: 0;
+                     ">
+                  0
+                </div>
+                
+                <!-- Connector Line -->
+                  <div class="task-connector-line" style="
+                         width: 40px;
+                         height: 2px;
+                         background-color: #d3d3d3;
+                         margin: 0 5px;
+                         flex-shrink: 0;
+                       "></div>
+              </div>
+              
+              <!-- Task Circle -->
+              <div class="task-progress-item d-flex align-items-center" data-task-index="1">
+                <div class="task-progress-circle task-progress-circle--current" data-task-index="1" style="
+                       width: 40px;
+                       height: 40px;
+                       border-radius: 50%;
+                       border: 2px solid #dc3545;
+                       background-color: #fff;
+                       display: flex;
+                       align-items: center;
+                       justify-content: center;
+                       font-weight: bold;
+                       color: #dc3545;
+                       font-size: 16px;
+                       cursor: pointer;
+                       flex-shrink: 0;
+                     ">
+                  1
+                </div>
+                
+                <!-- Connector Line -->
+                  <div class="task-connector-line" style="
+                         width: 40px;
+                         height: 2px;
+                         background-color: #d3d3d3;
+                         margin: 0 5px;
+                         flex-shrink: 0;
+                       "></div>
+              </div>
+              
+              <!-- Task Circle -->
+              <div class="task-progress-item d-flex align-items-center" data-task-index="2">
+                <div class="task-progress-circle" data-task-index="2" style="
+                       width: 40px;
+                       height: 40px;
+                       border-radius: 50%;
+                       border: 2px solid #d3d3d3;
+                       background-color: #fff;
+                       display: flex;
+                       align-items: center;
+                       justify-content: center;
+                       font-weight: bold;
+                       color: #666;
+                       font-size: 16px;
+                       cursor: pointer;
+                       flex-shrink: 0;
+                     ">
+                  2
+                </div>
+                
+                <!-- Connector Line -->
+                  <div class="task-connector-line" style="
+                         width: 40px;
+                         height: 2px;
+                         background-color: #d3d3d3;
+                         margin: 0 5px;
+                         flex-shrink: 0;
+                       "></div>
+              </div>
+              
+              <!-- Task Circle -->
+              <div class="task-progress-item d-flex align-items-center" data-task-index="3">
+                <div class="task-progress-circle" data-task-index="3" style="
+                       width: 40px;
+                       height: 40px;
+                       border-radius: 50%;
+                       border: 2px solid #d3d3d3;
+                       background-color: #fff;
+                       display: flex;
+                       align-items: center;
+                       justify-content: center;
+                       font-weight: bold;
+                       color: #666;
+                       font-size: 16px;
+                       cursor: pointer;
+                       flex-shrink: 0;
+                     ">
+                  3
+                </div>
+                
+                <!-- Connector Line -->
+              </div>
+          </div>
+        </div>
+        
+        <!-- Navigation Buttons -->
+        <div id="task-list-nav-buttons" class="d-flex justify-content-between align-items-center" style="margin-top: 20px;">
+            <button id="task-nav-prev" class="btn btn-primary" data-task-index="0">
+              <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+            </button>
+          
+          <span id="task-counter" style="color: #666; font-weight: bold;" data-translation-template="Task %{current} of %{total}">Task 1 of 3</span>
+          
+            <button id="task-nav-next" class="btn btn-primary" data-task-index="2">
+              <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+            </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  
+    <div class="col-sm-12 col-md-12 hidden-lg">
+        <div data-react-class="projects/ProjectReview" data-react-props="{&quot;style&quot;:&quot;line&quot;,&quot;correction&quot;:{&quot;statusURI&quot;:&quot;/corrections/1545843/status_self_paced.json&quot;,&quot;startReviewURI&quot;:&quot;/corrections/1545843/start_auto_review_self_paced.json&quot;},&quot;csrfToken&quot;:&quot;ssXeUr9os7Qsj9GQ5RNoSVX0x2cnl_0-hwzzqdVitXgSzPoKg04kPY9GXxuT4E3l7opK6DXOCckQO1sgcyiTbg&quot;,&quot;nextProject&quot;:{&quot;details&quot;:{&quot;curriculum_completed&quot;:false,&quot;message&quot;:&quot;Next project: HBnB - BL and API&quot;,&quot;uri&quot;:&quot;/projects/3211&quot;},&quot;fetchURI&quot;:&quot;/projects/3210/next&quot;},&quot;pollingInterval&quot;:10000,&quot;progress&quot;:{&quot;auto_review&quot;:{&quot;can_execute&quot;:false,&quot;completion&quot;:null,&quot;inability_to_execute_reason&quot;:&quot;done&quot;},&quot;tasks&quot;:[{&quot;id&quot;:31645,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:10,&quot;score&quot;:10.0},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:31646,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:0.85},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:10,&quot;score&quot;:8.5},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:31647,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:10,&quot;score&quot;:10.0},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:31648,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:10,&quot;score&quot;:10.0},&quot;correction_requests_count&quot;:0}],&quot;summary&quot;:{&quot;completion&quot;:100.0,&quot;score&quot;:{&quot;mandatory&quot;:96.25,&quot;optional&quot;:null}},&quot;can_skip&quot;:true,&quot;can_start_peer_review&quot;:false},&quot;peerReview&quot;:{&quot;availableReviewersURI&quot;:&quot;/corrections/1545843/available_reviewers.json&quot;,&quot;canReviewPeerDirectly&quot;:true,&quot;correctCorrectionURI&quot;:&quot;https://intranet.hbtn.io/corrections/1545843/correct&quot;,&quot;qaReviewsURI&quot;:&quot;/corrections/to_review&quot;,&quot;readyForReviewURI&quot;:&quot;/corrections/1545843/toggle_ready_for_review.json&quot;,&quot;reviewDeadline&quot;:null,&quot;synchronousManualReview&quot;:false},&quot;project&quot;:{&quot;completion&quot;:100.0,&quot;id&quot;:3210,&quot;index&quot;:0,&quot;isAccessible&quot;:true,&quot;isOptional&quot;:false,&quot;imagePath&quot;:&quot;/assets/pathway/001_color-bb105595db22648e67fe1bf13ccc170165764f9c481034cdfd49dbb416af34af.png&quot;,&quot;name&quot;:&quot;HBnB - UML&quot;,&quot;score&quot;:{&quot;mandatory&quot;:96.25,&quot;optional&quot;:0.0},&quot;tasksCount&quot;:0,&quot;correctionType&quot;:&quot;only_manual&quot;},&quot;skipURI&quot;:&quot;/corrections/1545843/skip&quot;,&quot;taskLevelReviewTypeHumanized&quot;:null,&quot;hasManualChecks&quot;:true}" data-react-cache-id="projects/ProjectReview-0"><div class="panel panel-default"><div class="panel-heading"><h3 class="panel-title">Score</h3></div><div class="panel-body"><div class="align-items-center gap-5 d-flex"><div class="pathway" style="padding: 10px 30px 40px;"><div class="project-circle project-circle-on-tile" style="border-radius: 100%; box-shadow: rgb(229, 230, 230) 10px 20px 10px; height: 125px; margin: auto; padding: 5px; width: 125px;"><div data-test-id="CircularProgressbarWithChildren"><div style="position: relative; width: 100%; height: 100%;"><svg class="CircularProgressbar " viewBox="0 0 100 100" data-test-id="CircularProgressbar" style="height: 115px; vertical-align: middle; width: 115px;"><path class="CircularProgressbar-trail" d="
+      M 50,50
+      m 0,-48.5
+      a 48.5,48.5 0 1 1 0,97
+      a 48.5,48.5 0 1 1 0,-97
+    " stroke-width="3" fill-opacity="0" style="stroke-dasharray: 304.734px, 304.734px; stroke-dashoffset: 0px;"></path><path class="CircularProgressbar-path" d="
+      M 50,50
+      m 0,-48.5
+      a 48.5,48.5 0 1 1 0,97
+      a 48.5,48.5 0 1 1 0,-97
+    " stroke-width="3" fill-opacity="0" style="stroke-dasharray: 304.734px, 304.734px; stroke-dashoffset: 0px;"></path></svg><div data-test-id="CircularProgressbarWithChildren__children" style="position: absolute; width: 100%; height: 100%; margin-top: -100%; display: flex; flex-direction: column; justify-content: center; align-items: center;"><div class="position-relative"><div class="align-items-center d-flex justify-content-center project-circle-body active" style="border-radius: 100%; height: 100px; width: 100px;"><img alt="Project badge" src="/assets/pathway/001_color-bb105595db22648e67fe1bf13ccc170165764f9c481034cdfd49dbb416af34af.png" width="60%"></div><div class="p-1 position-absolute project-circle-score text-center" style="border-radius: 10px; width: auto; max-width: 100%; min-width: 120px; left: 50%; transform: translateX(-50%);"><span data-container="body" data-html="false" data-placement="auto top" data-toggle="tooltip" title="" data-original-title="Score Mandatory Tasks"><span class="d-block">96.25%</span></span></div></div></div></div></div></div></div><div style="display: flex; flex-direction: column; justify-content: center; align-items: center;"><p class="mb-2 text-primary"><span>Congratulations! You made it!</span></p><p>When you are ready to be reviewed, share your link to your peers.</p><div class="modal fade" id="available-reviewers-modal"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><button aria-label="Close" class="close" data-dismiss="modal" type="button"><span aria-hidden="true">×</span></button><h4 class="modal-title">Contact one of your peers</h4></div><div class="modal-body"><div class="block-spinner" style="text-align: center;"><div style="animation: 1.4s ease-in-out -0.32s infinite normal both running sk-bouncedelay; background-color: rgb(51, 51, 51); border-radius: 50%; display: inline-block; height: 18px; width: 18px;"></div><div style="animation: 1.4s ease-in-out -0.16s infinite normal both running sk-bouncedelay; background-color: rgb(51, 51, 51); border-radius: 50%; display: inline-block; height: 18px; width: 18px;"></div><div style="animation: 1.4s ease-in-out 0s infinite normal both running sk-bouncedelay; background-color: rgb(51, 51, 51); border-radius: 50%; display: inline-block; height: 18px; width: 18px;"></div></div></div></div></div></div><div class="input-group d-block my-2"><span class="form-control user-select-all max-width-250-ellipsis">https://intranet.hbtn.io/corrections/1545843/correct</span><span class="input-group-btn"><a class="btn btn-default"><span data-container="body" data-html="false" data-placement="auto top" data-toggle="tooltip" title="" data-original-title="Click to copy"><span role="button"><i aria-hidden="true" class="fa fa-clipboard fa-fw"></i></span></span></a></span></div><div><p>Next project: HBnB - BL and API</p></div><div class="d-flex flex-wrap gap-3 justify-content-between mt-4"><div class="btn-group"><form action="/corrections/1545843/skip" method="post"><input name="authenticity_token" type="hidden" value="ssXeUr9os7Qsj9GQ5RNoSVX0x2cnl_0-hwzzqdVitXgSzPoKg04kPY9GXxuT4E3l7opK6DXOCckQO1sgcyiTbg"><button class="btn btn-primary" type="submit"><i aria-hidden="true" class="fa fa-code-fork"></i><span class="ml-2">Open the next project</span></button></form></div><div></div></div></div></div></div></div></div>
+
+      
+          <div class="panel panel-default project-navigation-buttons" style="margin-bottom: 20px; margin-top: 20px; clear: both;">
+            <div class="panel-body">
+              <div class="d-flex justify-content-around flex-wrap" style="gap: 10px;">
+                  <div>
+                      <form action="/corrections/1545843/skip" method="post" style="display: inline;">
+                        <input name="authenticity_token" type="hidden" value="5zTCvIZqCIEF6FH_hpafjqLifwaBUUgpnlH8_GdbDApHPebkukyfCKYh33TwZboiGZzyiZMIvN4JZlR1wREqHA">
+                        <button class="btn btn-primary" type="submit">
+                          Next project <span class="glyphicon glyphicon-arrow-right" aria-hidden="true"></span>
+                        </button>
+                      </form>
+                  </div>
+              </div>
+            </div>
+          </div>
+    </div>
+
+  <div class="col-xl-3 col-lg-4 hidden-xs hidden-sm hidden-md sticky-nav">
+          <div data-react-class="projects/ProjectReview" data-react-props="{&quot;style&quot;:&quot;column&quot;,&quot;correction&quot;:{&quot;statusURI&quot;:&quot;/corrections/1545843/status_self_paced.json&quot;,&quot;startReviewURI&quot;:&quot;/corrections/1545843/start_auto_review_self_paced.json&quot;},&quot;csrfToken&quot;:&quot;jAxf8yzNwrLYlSaQq5IMhGABOO5z5viXo0uzH5tyPZcsBXurEOtVO3tcqBvdYSko23-1YWG_DGA0fBuWPTgbgQ&quot;,&quot;nextProject&quot;:{&quot;details&quot;:{&quot;curriculum_completed&quot;:false,&quot;message&quot;:&quot;Next project: HBnB - BL and API&quot;,&quot;uri&quot;:&quot;/projects/3211&quot;},&quot;fetchURI&quot;:&quot;/projects/3210/next&quot;},&quot;pollingInterval&quot;:10000,&quot;progress&quot;:{&quot;auto_review&quot;:{&quot;can_execute&quot;:false,&quot;completion&quot;:null,&quot;inability_to_execute_reason&quot;:&quot;done&quot;},&quot;tasks&quot;:[{&quot;id&quot;:31645,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:10,&quot;score&quot;:10.0},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:31646,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:0.85},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:10,&quot;score&quot;:8.5},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:31647,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:10,&quot;score&quot;:10.0},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:31648,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:10,&quot;score&quot;:10.0},&quot;correction_requests_count&quot;:0}],&quot;summary&quot;:{&quot;completion&quot;:100.0,&quot;score&quot;:{&quot;mandatory&quot;:96.25,&quot;optional&quot;:null}},&quot;can_skip&quot;:true,&quot;can_start_peer_review&quot;:false},&quot;peerReview&quot;:{&quot;availableReviewersURI&quot;:&quot;/corrections/1545843/available_reviewers.json&quot;,&quot;canReviewPeerDirectly&quot;:true,&quot;correctCorrectionURI&quot;:&quot;https://intranet.hbtn.io/corrections/1545843/correct&quot;,&quot;qaReviewsURI&quot;:&quot;/corrections/to_review&quot;,&quot;readyForReviewURI&quot;:&quot;/corrections/1545843/toggle_ready_for_review.json&quot;,&quot;reviewDeadline&quot;:null,&quot;synchronousManualReview&quot;:false},&quot;project&quot;:{&quot;completion&quot;:100.0,&quot;id&quot;:3210,&quot;index&quot;:0,&quot;isAccessible&quot;:true,&quot;isOptional&quot;:false,&quot;imagePath&quot;:&quot;/assets/pathway/001_color-bb105595db22648e67fe1bf13ccc170165764f9c481034cdfd49dbb416af34af.png&quot;,&quot;name&quot;:&quot;HBnB - UML&quot;,&quot;score&quot;:{&quot;mandatory&quot;:96.25,&quot;optional&quot;:0.0},&quot;tasksCount&quot;:0,&quot;correctionType&quot;:&quot;only_manual&quot;},&quot;skipURI&quot;:&quot;/corrections/1545843/skip&quot;,&quot;taskLevelReviewTypeHumanized&quot;:null,&quot;hasManualChecks&quot;:true}" data-react-cache-id="projects/ProjectReview-0"><div class="panel panel-default"><div class="panel-heading"><h3 class="panel-title">Score</h3></div><div class="panel-body"><div class="align-items-center gap-5 "><div class="pathway" style="padding: 10px 30px 40px;"><div class="project-circle project-circle-on-tile" style="border-radius: 100%; box-shadow: rgb(229, 230, 230) 10px 20px 10px; height: 125px; margin: auto; padding: 5px; width: 125px;"><div data-test-id="CircularProgressbarWithChildren"><div style="position: relative; width: 100%; height: 100%;"><svg class="CircularProgressbar " viewBox="0 0 100 100" data-test-id="CircularProgressbar" style="height: 115px; vertical-align: middle; width: 115px;"><path class="CircularProgressbar-trail" d="
+      M 50,50
+      m 0,-48.5
+      a 48.5,48.5 0 1 1 0,97
+      a 48.5,48.5 0 1 1 0,-97
+    " stroke-width="3" fill-opacity="0" style="stroke-dasharray: 304.734px, 304.734px; stroke-dashoffset: 0px;"></path><path class="CircularProgressbar-path" d="
+      M 50,50
+      m 0,-48.5
+      a 48.5,48.5 0 1 1 0,97
+      a 48.5,48.5 0 1 1 0,-97
+    " stroke-width="3" fill-opacity="0" style="stroke-dasharray: 304.734px, 304.734px; stroke-dashoffset: 0px;"></path></svg><div data-test-id="CircularProgressbarWithChildren__children" style="position: absolute; width: 100%; height: 100%; margin-top: -100%; display: flex; flex-direction: column; justify-content: center; align-items: center;"><div class="position-relative"><div class="align-items-center d-flex justify-content-center project-circle-body active" style="border-radius: 100%; height: 100px; width: 100px;"><img alt="Project badge" src="/assets/pathway/001_color-bb105595db22648e67fe1bf13ccc170165764f9c481034cdfd49dbb416af34af.png" width="60%"></div><div class="p-1 position-absolute project-circle-score text-center" style="border-radius: 10px; width: auto; max-width: 100%; min-width: 120px; left: 50%; transform: translateX(-50%);"><span data-container="body" data-html="false" data-placement="auto top" data-toggle="tooltip" title="" data-original-title="Score Mandatory Tasks"><span class="d-block">96.25%</span></span></div></div></div></div></div></div></div><div style="display: flex; flex-direction: column; justify-content: center; align-items: center;"><p class="mb-2 text-primary"><span>Congratulations! You made it!</span></p><p>When you are ready to be reviewed, share your link to your peers.</p><div class="modal fade" id="available-reviewers-modal"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><button aria-label="Close" class="close" data-dismiss="modal" type="button"><span aria-hidden="true">×</span></button><h4 class="modal-title">Contact one of your peers</h4></div><div class="modal-body"><div class="block-spinner" style="text-align: center;"><div style="animation: 1.4s ease-in-out -0.32s infinite normal both running sk-bouncedelay; background-color: rgb(51, 51, 51); border-radius: 50%; display: inline-block; height: 18px; width: 18px;"></div><div style="animation: 1.4s ease-in-out -0.16s infinite normal both running sk-bouncedelay; background-color: rgb(51, 51, 51); border-radius: 50%; display: inline-block; height: 18px; width: 18px;"></div><div style="animation: 1.4s ease-in-out 0s infinite normal both running sk-bouncedelay; background-color: rgb(51, 51, 51); border-radius: 50%; display: inline-block; height: 18px; width: 18px;"></div></div></div></div></div></div><div class="input-group d-block my-2"><span class="form-control user-select-all max-width-250-ellipsis">https://intranet.hbtn.io/corrections/1545843/correct</span><span class="input-group-btn"><a class="btn btn-default"><span data-container="body" data-html="false" data-placement="auto top" data-toggle="tooltip" title="" data-original-title="Click to copy"><span role="button"><i aria-hidden="true" class="fa fa-clipboard fa-fw"></i></span></span></a></span></div><div><p>Next project: HBnB - BL and API</p></div><div class="d-flex flex-wrap gap-3 justify-content-between mt-4"><div class="btn-group"><form action="/corrections/1545843/skip" method="post"><input name="authenticity_token" type="hidden" value="jAxf8yzNwrLYlSaQq5IMhGABOO5z5viXo0uzH5tyPZcsBXurEOtVO3tcqBvdYSko23-1YWG_DGA0fBuWPTgbgQ"><button class="btn btn-primary" type="submit"><i aria-hidden="true" class="fa fa-code-fork"></i><span class="ml-2">Open the next project</span></button></form></div><div></div></div></div></div></div></div></div>
+
+        
+            <div class="panel panel-default project-navigation-buttons" style="margin-bottom: 20px; margin-top: 20px; clear: both;">
+              <div class="panel-body">
+                <div class="d-flex justify-content-around flex-wrap" style="gap: 10px;">
+                    <div>
+                        <form action="/corrections/1545843/skip" method="post" style="display: inline;">
+                          <input name="authenticity_token" type="hidden" value="5zTCvIZqCIEF6FH_hpafjqLifwaBUUgpnlH8_GdbDApHPebkukyfCKYh33TwZboiGZzyiZMIvN4JZlR1wREqHA">
+                          <button class="btn btn-primary" type="submit">
+                            Next project <span class="glyphicon glyphicon-arrow-right" aria-hidden="true"></span>
+                          </button>
+                        </form>
+                    </div>
+                </div>
+              </div>
+            </div>
+
+    <div class="panel panel-default task-card">
+      <div class="panel-heading panel-heading-actions">
+        <h3 class="panel-title">
+          Tasks list
+        </h3>
+      </div>
+      <div class="panel-body task-list">
+          <div class="task-button d-flex justify-content-between" data-task-index="0" data-task-id="31645" style="text-decoration: none; padding: 10px; margin-bottom: 5px; border-radius: 4px; cursor: pointer; " role="button">
+            <div class="task-title-list">
+              0. <code>High-Level Package Diagram</code>
+            </div>
+            <div class="d-flex ml-2 align-center">
+              
+
+                <strong class="ml-2 text-success" style="font-size: 14px; min-width: 50px; text-align: right;">
+                  10/10
+                </strong>
+            </div>
+          </div>
+          <div class="task-button d-flex justify-content-between active" data-task-index="1" data-task-id="31646" style="text-decoration: none; padding: 10px; margin-bottom: 5px; border-radius: 4px; cursor: pointer; background-color: #f0f0f0; border-left: 3px solid #dc3545;" role="button">
+            <div class="task-title-list">
+              1. <code>Detailed Class Diagram for Business Logic Layer</code>
+            </div>
+            <div class="d-flex ml-2 align-center">
+              
+
+                <strong class="ml-2 text-success" style="font-size: 14px; min-width: 50px; text-align: right;">
+                  8.5/10
+                </strong>
+            </div>
+          </div>
+          <div class="task-button d-flex justify-content-between" data-task-index="2" data-task-id="31647" style="text-decoration: none; padding: 10px; margin-bottom: 5px; border-radius: 4px; cursor: pointer; " role="button">
+            <div class="task-title-list">
+              2. <code>Sequence Diagrams for API Calls</code>
+            </div>
+            <div class="d-flex ml-2 align-center">
+              
+
+                <strong class="ml-2 text-success" style="font-size: 14px; min-width: 50px; text-align: right;">
+                  10/10
+                </strong>
+            </div>
+          </div>
+          <div class="task-button d-flex justify-content-between" data-task-index="3" data-task-id="31648" style="text-decoration: none; padding: 10px; margin-bottom: 5px; border-radius: 4px; cursor: pointer; " role="button">
+            <div class="task-title-list">
+              3. <code>Documentation Compilation</code>
+            </div>
+            <div class="d-flex ml-2 align-center">
+              
+
+                <strong class="ml-2 text-success" style="font-size: 14px; min-width: 50px; text-align: right;">
+                  10/10
+                </strong>
+            </div>
+          </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+</div>
+
+
+
+      </article>
+    </main>
+      <div class="modal fade" id="search-modal" tabindex="-1" role="dialog" aria-labelledby="search-modal-label">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div id="search-bar-container">
+    <input id="search-bar" type="text" name="hbtn-search-bar" placeholder="✨Start search by typing in this field✨">
+</div>
+
+            </div>
+            <div class="modal-body">
+                <div id="modal-spinner" class="spinner gap">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+                <div id="search-results-container">
+</div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+      <div class="modal fade" id="markdownGuideModal" tabindex="-1" role="dialog" aria-labelledby="markdownGuideModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+          <h4 class="modal-title">Markdown Guide</h4>
+        </div>
+        <div class="modal-body">
+            <h4>Emphasis</h4>
+<pre>**<strong>bold</strong>**
+*<em>italics</em>*
+~~<strike>strikethrough</strike>~~</pre>
+<h4>Headers</h4>
+<pre># Big header
+## Medium header
+### Small header
+#### Tiny header</pre>
+<h4>Lists</h4>
+<pre>* Generic list item
+* Generic list item
+* Generic list item
+
+1. Numbered list item
+2. Numbered list item
+3. Numbered list item</pre>
+<h4>Links</h4>
+<pre>[Text to display](http://www.example.com)</pre>
+<h4>Quotes</h4>
+<pre>&gt; This is a quote.
+&gt; It can span multiple lines!</pre>
+<h4>Images</h4>
+<p>CSS style available: <code>width, height, opacity</code></p>
+<pre>![](http://www.example.com/image.jpg)
+![](http://www.example.com/image.jpg | width: 200px)
+![](http://www.example.com/image.jpg | height: 124px | width: 80px | opacity: 0.6)
+</pre>
+<h4>Tables</h4>
+<pre>| Column 1 | Column 2 | Column 3 |
+| -------- | -------- | -------- |
+| John     | Doe      | Male     |
+| Mary     | Smith    | Female   |
+
+<em>Or without aligning the columns...</em>
+
+| Column 1 | Column 2 | Column 3 |
+| -------- | -------- | -------- |
+| John | Doe | Male |
+| Mary | Smith | Female |
+</pre>
+<h4>Displaying code</h4>
+<pre>`var example = "hello!";`
+
+<em>Or spanning multiple lines...</em>
+
+```
+var example = "hello!";
+alert(example);
+```</pre>
+        </div>
+    </div>
+  </div>
+</div>
+
+      <script>
+        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+        m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+          ga('create',
+            'UA-67152800-6',
+            'auto', {
+              userId: '12286'
+            }
+          );
+
+        ga('send', 'pageview');
+
+        $(document).ready(function() {
+          ga(function(tracker) {
+            var clientId = tracker.get('clientId');
+            $('.ga-client-id').val(clientId);
+          });
+        });
+      </script>
+      
+        <div id="clippyAssistant" data-id="12286" data-firstname="Valentin" data-batch-number="C#28" data-lastname="Planchon" data-slack-id="U09M16SUV4H" data-is-staff="false" data-location="Holberton Thonon-les-Bains, France" data-project-id="3210" data-location-white-label="false">
+        <div class="chat-container" id="chat-container">
+            <div class="chat-header" style="cursor: default;">
+                <div>
+                    <i id="resize-handle" class="fa fa-expand expand-icon"></i>
+                    <i id="close-handle" class="fa fa-times expand-icon"></i>
+                </div>
+
+                <span class="chat-header-title">
+                    <div class="mode-tabs">
+                        <button class="mode-tab active" id="clippyModeAssistant">
+                            <div class="mode-tab-content">
+                                <img height="20" width="20" src="https://clippy.hbtn.io/static/client/images/dt.png" alt="Deep Thought" class="mode-tab-icon">
+                                <span class="mode-tab-label">AI</span>
+                            </div>
+                        </button>
+                        <button class="mode-tab" id="clippyModeConnectedUsers">
+                            <div class="mode-tab-content">
+                                <i class="fa fa-users"></i>
+                                <span class="mode-tab-label">People</span>
+                            </div>
+                        </button>
+                        <button class="mode-tab" id="clippyModeTour" style="display: none;">
+                            <div class="mode-tab-content">
+                                <i class="fa fa-magic"></i>
+                                <span class="mode-tab-label">Tour</span>
+                            </div>
+                        </button>
+                        <button class="mode-tab" id="clippyModeReport" style="display: none;">
+                            <div class="mode-tab-content">
+                                <i class="fa fa-flag"></i>
+                                <span class="mode-tab-label">Report</span>
+                            </div>
+                        </button>
+                    </div>
+                </span>
+                <div id="chat-controls-container-available">
+                    <i class="fa fa-question-circle clippy-icon-header"></i>
+                    <div class="toggle-container">
+                        <label class="form-switch">
+                            <input type="checkbox" id="chatUserHelpAvailable">
+                            <i></i>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div id="peers-subtabs" class="peers-subtabs" style="display: none;">
+                <button class="subtab active" id="myCohort">
+                    C#28
+                </button>
+                <button class="subtab" id="peersOnProject">
+                    Peers on project
+                </button>
+                <button class="subtab" id="happyToHelp">
+                    Project finishers
+                </button>
+                <button class="subtab" id="staff">
+                    Staff
+                </button>
+            </div>
+            <div id="chatbox" class="chatbox">
+                <div id="chat-messages" class="chat-messages"><div class="chat-message assistant"><p>Welcome to the chat! Type a message to get started.
+</p></div></div>
+                <div id="available-users" class="available-users" style="display: none;"></div>
+            </div>
+            <div id="chat-inputs">
+                <div id="chat-input-container">
+                    <textarea class="chat-textarea" id="chatUserInput" rows="1" placeholder="Message Clippy Assistant"></textarea>
+                </div>
+                <div id="chat-controls-container">
+                    <div id="chat-controls-container-left">
+                        <i class="fa fa-archive clippy-icon clippy-icon-border" id="chatUserArchiveDiscussion"></i>
+                        
+                    </div>
+                    
+                    <div id="chat-controls-container-right">
+                        <i class="fa fa-arrow-down clippy-icon clippy-icon-border" id="scrollToBottomBtn"></i>
+                        <i class="fa fa-arrow-up clippy-icon clippy-icon-background" id="chatUserSendMessage"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="report-form" class="report-form" style="display: none;">
+                <div class="report-type-container">
+                    <label for="reportType" class="report-label">What type of issue are you reporting?</label>
+                    <select id="reportType" class="report-type-select">
+                        <option value="" disabled="" selected="">Select issue type...</option>
+                        <option value="project">Project</option>
+                        <option value="checker">Checker</option>
+                        <option value="container">Container</option>
+                        <option value="personal">Personal</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="report-description-container">
+                    <textarea id="reportDescription" class="report-description" placeholder="Describe the issue..."></textarea>
+                </div>
+                <div class="report-controls">
+                    <button id="submitReport" class="submit-report">
+                        <i class="fa fa-paper-plane"></i>
+                        Submit Report
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="clippyDiv" href="#" style="display: block;">
+            <img id="clippyImg" src="https://clippy.hbtn.io/static/client/images/clippy.png" draggable="false">
+            <i id="closeIcon" class="fa fa-chevron-down"></i>
+        </div></div>
+<script type="module" src="https://clippy.hbtn.io/static/client/js/clippy/app.js"></script>
+    
+
+
+</body></html>
