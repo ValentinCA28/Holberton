@@ -12,8 +12,12 @@ if (!projectId) { console.error('Usage: correct-project.js <projectId> [taskId .
 const scoreOf = (page, tid) => page.evaluate((id) => {
   const c = document.querySelector(`#task-${id}`);
   const b = c && c.querySelector('.task-score-block');
-  const m = b && b.innerText.replace(/\s+/g, ' ').match(/([\d.]+)\s*\/\s*(\d+)\s*pts\s*([\d.]+)%/);
-  return m ? { got: +m[1], max: +m[2], pct: +m[3] } : null;
+  if (!b) return null;
+  const txt = b.innerText.replace(/\s+/g, ' ');
+  const m = txt.match(/([\d.]+)\s*\/\s*(\d+)\s*pts\s*([\d.]+)%/);
+  // "N correction request(s)" tells us whether the checker has actually run (vs pending).
+  const rq = txt.match(/(\d+)\s*correction request/);
+  return m ? { got: +m[1], max: +m[2], pct: +m[3], requests: rq ? +rq[1] : 0 } : null;
 }, tid);
 
 (async () => {
@@ -46,25 +50,40 @@ const scoreOf = (page, tid) => page.evaluate((id) => {
         console.log(`  ⏭  ${t.heading} déjà ${before.got}/${before.max} — ignorée`);
         continue;
       }
+      const beforeReq = before ? before.requests : 0;
       await page.locator(`.run-correction-button[data-task-id="${t.taskId}"]`).first().click({ force: true }).catch(() => {});
       console.log(`  ▶ ${t.heading} — correction lancée, attente du résultat…`);
 
-      // Poll this task until its score settles (max reached, or stabilises non-zero), up to ~90s.
+      // Poll until the checker has ACTUALLY run: the "correction requests" count must increase
+      // (proof the result landed), then the score is real. Up to ~180s; not fooled by a pending 0.
       let s = before, stable = 0;
-      for (let r = 0; r < 30; r++) {
-        await page.waitForTimeout(3000);
+      for (let r = 0; r < 36; r++) {
+        await page.waitForTimeout(5000);
         await page.reload({ waitUntil: 'domcontentloaded' }).catch(() => {});
         await page.waitForTimeout(1200);
         const now = await scoreOf(page, t.taskId);
-        if (now && now.got >= now.max) { s = now; break; }
-        if (now && JSON.stringify(now) === JSON.stringify(s)) { if (++stable >= 3) break; } else stable = 0;
-        s = now || s;
+        if (!now) continue;
+        if (now.got >= now.max) { s = now; break; }                 // full score → done
+        const ran = now.requests > beforeReq;                        // checker has produced a result
+        if (ran && JSON.stringify(now) === JSON.stringify(s)) { if (++stable >= 2) break; } else stable = 0;
+        s = now;
       }
       final[t.taskId] = s;
       const ok = s && s.got >= s.max ? '✓' : '✗';
       console.log(`  ${ok} ${t.heading} → ${s ? s.got : 0}/${s ? s.max : '?'} (${s ? s.pct : 0}%)`);
 
       if (i < tasks.length - 1) { console.log('     … pause 60 s …'); await page.waitForTimeout(GAP_MS); }
+    }
+
+    // Final verification pass: results can land after we moved on — re-read every task once more,
+    // keeping the best score seen. (Matches the observed "second pass reads the real scores".)
+    await page.waitForTimeout(4000);
+    await page.reload({ waitUntil: 'domcontentloaded' }).catch(() => {});
+    await page.waitForTimeout(1500);
+    for (const t of tasks) {
+      const s = await scoreOf(page, t.taskId);
+      const prev = final[t.taskId];
+      if (s && (!prev || s.got > prev.got)) final[t.taskId] = s;
     }
 
     console.log('\n=== Résultats ===');
